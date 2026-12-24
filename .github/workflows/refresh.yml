@@ -15,12 +15,12 @@ concurrency: refresh
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
       - name: 계산 시험
         run: npm test
       - name: GenRank 자료 받기
@@ -35,6 +35,8 @@ jobs:
         continue-on-error: true
         env:
           GENRANK_API_KEY: ${{ secrets.GENRANK_API_KEY }}
+          # 손으로 실행하면 같은 날 분야 자료에 900회를 쓰므로, 질문은 남은 한도(약 95회)만 쓴다
+          CALL_BUDGET: ${{ github.event_name == 'workflow_dispatch' && '95' || '900' }}
       - name: 네이버 데이터랩 자료 받기
         run: npm run fetch:naver
         continue-on-error: true
@@ -44,10 +46,12 @@ jobs:
       - name: 빌드 확인
         run: npm run build
       - name: 바뀐 자료 올리기
+        if: always()   # 빌드가 실패해도 받은 자료는 저장한다
         run: |
-          if git diff --quiet -- data/; then echo "바뀐 자료 없음"; exit 0; fi
+          [ -f data/latest.json ] || { echo "받은 자료 없음"; exit 0; }
+          git add data/latest.json
+          if git diff --cached --quiet; then echo "바뀐 자료 없음"; exit 0; fi
           git config user.name "sseollim-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/latest.json
           git commit -m "자료 갱신: $(date -u +%Y-%m-%d)"
           git push

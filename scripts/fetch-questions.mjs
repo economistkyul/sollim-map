@@ -19,7 +19,7 @@ async function get(path, params = {}) {
   for (const [k, v] of Object.entries(params)) url.searchParams.set(k, String(v));
   await sleep(Number(process.env.GAP_MS ?? 2200));
   const res = await fetch(url, { headers: { Authorization: `Bearer ${KEY}` } });
-  if (!res.ok) throw new Error(`${path} ${res.status}`);
+  if (!res.ok) throw Object.assign(new Error(`${path} ${res.status}`), { status: res.status });
   return res.json();
 }
 
@@ -52,6 +52,7 @@ for (const c of order) {
     c.questionsWeek = data.week;
     ok++;
   } catch (e) {
+    if (e.status === 429) { console.log('호출 한도에 걸려 여기서 멈춰요. 다음 실행에서 이어 받아요.'); break; }
     console.warn(`건너뜀: ${c.name} (${e.message})`);
   }
 }
