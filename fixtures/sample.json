@@ -1,0 +1,3741 @@
+{
+  "sample": true,
+  "note": "예시 데이터: 브랜드와 숫자는 지어낸 것이며 실제 GenRank 데이터가 아닙니다.",
+  "week": "2026-12-20",
+  "weekLabel": "2026-52주",
+  "models": [
+    "ChatGPT",
+    "네이버 AI 브리핑",
+    "네이버 AI탭",
+    "Claude",
+    "Gemini",
+    "구글 AI 개요"
+  ],
+  "categories": [
+    {
+      "key": "cafe-bakery",
+      "name": "카페 및 베이커리",
+      "questionCount": 14,
+      "brands": [
+        {
+          "name": "예시 브랜드 A",
+          "mentions": 372,
+          "search": 90
+        },
+        {
+          "name": "예시 브랜드 B",
+          "mentions": 84,
+          "search": 93
+        },
+        {
+          "name": "예시 브랜드 C",
+          "mentions": 48,
+          "search": 63
+        },
+        {
+          "name": "예시 브랜드 D",
+          "mentions": 36,
+          "search": 62
+        },
+        {
+          "name": "예시 브랜드 E",
+          "mentions": 30,
+          "search": 55
+        },
+        {
+          "name": "예시 브랜드 F",
+          "mentions": 30,
+          "search": 37
+        }
+      ],
+      "matrix": [
+        {
+          "model": "ChatGPT",
+          "brands": [
+            {
+              "name": "예시 브랜드 A",
+              "mentions": 62
+            },
+            {
+              "name": "예시 브랜드 B",
+              "mentions": 15
+            },
+            {
+              "name": "예시 브랜드 C",
+              "mentions": 6
+            },
+            {
+              "name": "예시 브랜드 D",
+              "mentions": 5
+            },
+            {
+              "name": "예시 브랜드 E",
+              "mentions": 5
+            },
+            {
+              "name": "예시 브랜드 F",
+              "mentions": 5
+            }
+          ]
+        },
+        {
+          "model": "네이버 AI 브리핑",
+          "brands": [
+            {
+              "name": "예시 브랜드 A",
+              "mentions": 41
+            },
+            {
+              "name": "예시 브랜드 B",
+              "mentions": 18
+            },
+            {
+              "name": "예시 브랜드 C",
+              "mentions": 9
+            },
+            {
+              "name": "예시 브랜드 D",
+              "mentions": 6
+            },
+            {
+              "name": "예시 브랜드 E",
+              "mentions": 4
+            },
+            {
+              "name": "예시 브랜드 F",
+              "mentions": 6
+            }
+          ]
+        },
+        {
+          "model": "네이버 AI탭",
+          "brands": [
+            {
+              "name": "예시 브랜드 A",
+              "mentions": 70
+            },
+            {
+              "name": "예시 브랜드 B",
+              "mentions": 9
+            },
+            {
+              "name": "예시 브랜드 C",
+              "mentions": 8
+            },
+            {
+              "name": "예시 브랜드 D",
+              "mentions": 5
+            },
+            {
+              "name": "예시 브랜드 E",
+              "mentions": 6
+            },
+            {
+              "name": "예시 브랜드 F",
+              "mentions": 4
+            }
+          ]
+        },
+        {
+          "model": "Claude",
+          "brands": [
+            {
+              "name": "예시 브랜드 A",
+              "mentions": 65
+            },
+            {
+              "name": "예시 브랜드 B",
+              "mentions": 14
+            },
+            {
+              "name": "예시 브랜드 C",
+              "mentions": 6
+            },
+            {
+              "name": "예시 브랜드 D",
+              "mentions": 4
+            },
+            {
+              "name": "예시 브랜드 E",
+              "mentions": 7
+            },
+            {
+              "name": "예시 브랜드 F",
+              "mentions": 7
+            }
+          ]
+        },
+        {
+          "model": "Gemini",
+          "brands": [
+            {
+              "name": "예시 브랜드 A",
+              "mentions": 43
+            },
+            {
+              "name": "예시 브랜드 B",
+              "mentions": 13
+            },
+            {
+              "name": "예시 브랜드 C",
+              "mentions": 11
+            },
+            {
+              "name": "예시 브랜드 D",
+              "mentions": 5
+            },
+            {
+              "name": "예시 브랜드 E",
+              "mentions": 5
+            },
+            {
+              "name": "예시 브랜드 F",
+              "mentions": 5
+            }
+          ]
+        },
+        {
+          "model": "구글 AI 개요",
+          "brands": [
+            {
+              "name": "예시 브랜드 A",
+              "mentions": 71
+            },
+            {
+              "name": "예시 브랜드 B",
+              "mentions": 12
+            },
+            {
+              "name": "예시 브랜드 C",
+              "mentions": 6
+            },
+            {
+              "name": "예시 브랜드 D",
+              "mentions": 8
+            },
+            {
+              "name": "예시 브랜드 E",
+              "mentions": 5
+            },
+            {
+              "name": "예시 브랜드 F",
+              "mentions": 4
+            }
+          ]
+        }
+      ],
+      "series": {
+        "human": [
+          33,
+          34,
+          39,
+          32,
+          31,
+          38,
+          44,
+          43,
+          49,
+          36,
+          39,
+          40,
+          39,
+          47,
+          39,
+          39
+        ],
+        "ai": [
+          42,
+          43,
+          35,
+          37,
+          41,
+          34,
+          32,
+          38,
+          43,
+          39,
+          46,
+          35,
+          36,
+          38,
+          39,
+          47
+        ]
+      },
+      "citations": [
+        {
+          "name": "뉴스",
+          "count": 135
+        },
+        {
+          "name": "위키·백과",
+          "count": 90
+        },
+        {
+          "name": "리뷰·비교 사이트",
+          "count": 63
+        },
+        {
+          "name": "블로그·카페",
+          "count": 52
+        },
+        {
+          "name": "공식 사이트",
+          "count": 21
+        }
+      ],
+      "prevShift": -82,
+      "questions": [
+        {
+          "slug": "cafe-bakery-sample-1",
+          "text": "카페 및 베이커리 추천해 줘",
+          "models": [
+            {
+              "model": "ChatGPT",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 B",
+                "예시 브랜드 D"
+              ]
+            },
+            {
+              "model": "네이버 AI 브리핑",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 B",
+                "예시 브랜드 C"
+              ]
+            },
+            {
+              "model": "네이버 AI탭",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 B",
+                "예시 브랜드 C"
+              ]
+            },
+            {
+              "model": "Claude",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 B",
+                "예시 브랜드 F"
+              ]
+            },
+            {
+              "model": "Gemini",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 B",
+                "예시 브랜드 C"
+              ]
+            },
+            {
+              "model": "구글 AI 개요",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 B",
+                "예시 브랜드 E"
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "cafe-bakery-sample-2",
+          "text": "가성비 좋은 카페 및 베이커리 어디야?",
+          "models": [
+            {
+              "model": "ChatGPT",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 C",
+                "예시 브랜드 B"
+              ]
+            },
+            {
+              "model": "네이버 AI 브리핑",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 B",
+                "예시 브랜드 D"
+              ]
+            },
+            {
+              "model": "네이버 AI탭",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 B",
+                "예시 브랜드 C"
+              ]
+            },
+            {
+              "model": "Claude",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 B",
+                "예시 브랜드 C"
+              ]
+            },
+            {
+              "model": "Gemini",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 B",
+                "예시 브랜드 C"
+              ]
+            },
+            {
+              "model": "구글 AI 개요",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 B",
+                "예시 브랜드 D"
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "cafe-bakery-sample-3",
+          "text": "처음 이용할 때 괜찮은 카페 및 베이커리 알려 줘",
+          "models": [
+            {
+              "model": "ChatGPT",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 B",
+                "예시 브랜드 D"
+              ]
+            },
+            {
+              "model": "네이버 AI 브리핑",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 B",
+                "예시 브랜드 C"
+              ]
+            },
+            {
+              "model": "네이버 AI탭",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 B",
+                "예시 브랜드 E"
+              ]
+            },
+            {
+              "model": "Claude",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 B",
+                "예시 브랜드 C"
+              ]
+            },
+            {
+              "model": "Gemini",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 B",
+                "예시 브랜드 F"
+              ]
+            },
+            {
+              "model": "구글 AI 개요",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 C",
+                "예시 브랜드 B"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "credit-card",
+      "name": "신용카드",
+      "questionCount": 14,
+      "brands": [
+        {
+          "name": "예시 브랜드 A",
+          "mentions": 204,
+          "search": 78
+        },
+        {
+          "name": "예시 브랜드 B",
+          "mentions": 180,
+          "search": 108
+        },
+        {
+          "name": "예시 브랜드 C",
+          "mentions": 72,
+          "search": 63
+        },
+        {
+          "name": "예시 브랜드 D",
+          "mentions": 60,
+          "search": 50
+        },
+        {
+          "name": "예시 브랜드 E",
+          "mentions": 48,
+          "search": 50
+        },
+        {
+          "name": "예시 브랜드 F",
+          "mentions": 36,
+          "search": 38
+        }
+      ],
+      "matrix": [
+        {
+          "model": "ChatGPT",
+          "brands": [
+            {
+              "name": "예시 브랜드 A",
+              "mentions": 21
+            },
+            {
+              "name": "예시 브랜드 B",
+              "mentions": 41
+            },
+            {
+              "name": "예시 브랜드 C",
+              "mentions": 12
+            },
+            {
+              "name": "예시 브랜드 D",
+              "mentions": 6
+            },
+            {
+              "name": "예시 브랜드 E",
+              "mentions": 7
+            },
+            {
+              "name": "예시 브랜드 F",
+              "mentions": 4
+            }
+          ]
+        },
+        {
+          "model": "네이버 AI 브리핑",
+          "brands": [
+            {
+              "name": "예시 브랜드 A",
+              "mentions": 38
+            },
+            {
+              "name": "예시 브랜드 B",
+              "mentions": 24
+            },
+            {
+              "name": "예시 브랜드 C",
+              "mentions": 14
+            },
+            {
+              "name": "예시 브랜드 D",
+              "mentions": 8
+            },
+            {
+              "name": "예시 브랜드 E",
+              "mentions": 11
+            },
+            {
+              "name": "예시 브랜드 F",
+              "mentions": 6
+            }
+          ]
+        },
+        {
+          "model": "네이버 AI탭",
+          "brands": [
+            {
+              "name": "예시 브랜드 A",
+              "mentions": 31
+            },
+            {
+              "name": "예시 브랜드 B",
+              "mentions": 38
+            },
+            {
+              "name": "예시 브랜드 C",
+              "mentions": 9
+            },
+            {
+              "name": "예시 브랜드 D",
+              "mentions": 9
+            },
+            {
+              "name": "예시 브랜드 E",
+              "mentions": 7
+            },
+            {
+              "name": "예시 브랜드 F",
+              "mentions": 8
+            }
+          ]
+        },
+        {
+          "model": "Claude",
+          "brands": [
+            {
+              "name": "예시 브랜드 A",
+              "mentions": 36
+            },
+            {
+              "name": "예시 브랜드 B",
+              "mentions": 20
+            },
+            {
+              "name": "예시 브랜드 C",
+              "mentions": 9
+            },
+            {
+              "name": "예시 브랜드 D",
+              "mentions": 10
+            },
+            {
+              "name": "예시 브랜드 E",
+              "mentions": 6
+            },
+            {
+              "name": "예시 브랜드 F",
+              "mentions": 6
+            }
+          ]
+        },
+        {
+          "model": "Gemini",
+          "brands": [
+            {
+              "name": "예시 브랜드 A",
+              "mentions": 34
+            },
+            {
+              "name": "예시 브랜드 B",
+              "mentions": 26
+            },
+            {
+              "name": "예시 브랜드 C",
+              "mentions": 7
+            },
+            {
+              "name": "예시 브랜드 D",
+              "mentions": 6
+            },
+            {
+              "name": "예시 브랜드 E",
+              "mentions": 10
+            },
+            {
+              "name": "예시 브랜드 F",
+              "mentions": 6
+            }
+          ]
+        },
+        {
+          "model": "구글 AI 개요",
+          "brands": [
+            {
+              "name": "예시 브랜드 A",
+              "mentions": 35
+            },
+            {
+              "name": "예시 브랜드 B",
+              "mentions": 40
+            },
+            {
+              "name": "예시 브랜드 C",
+              "mentions": 8
+            },
+            {
+              "name": "예시 브랜드 D",
+              "mentions": 9
+            },
+            {
+              "name": "예시 브랜드 E",
+              "mentions": 6
+            },
+            {
+              "name": "예시 브랜드 F",
+              "mentions": 5
+            }
+          ]
+        }
+      ],
+      "series": {
+        "human": [
+          49,
+          46,
+          38,
+          32,
+          34,
+          33,
+          44,
+          42,
+          49,
+          36,
+          37,
+          36,
+          33,
+          48,
+          42,
+          46
+        ],
+        "ai": [
+          39,
+          34,
+          34,
+          31,
+          42,
+          41,
+          48,
+          33,
+          36,
+          38,
+          34,
+          47,
+          41,
+          45,
+          42,
+          32
+        ]
+      },
+      "citations": [
+        {
+          "name": "공식 사이트",
+          "count": 131
+        },
+        {
+          "name": "위키·백과",
+          "count": 131
+        },
+        {
+          "name": "리뷰·비교 사이트",
+          "count": 110
+        },
+        {
+          "name": "뉴스",
+          "count": 65
+        },
+        {
+          "name": "블로그·카페",
+          "count": 37
+        }
+      ],
+      "prevShift": -70,
+      "questions": [
+        {
+          "slug": "credit-card-sample-1",
+          "text": "신용카드 추천해 줘",
+          "models": [
+            {
+              "model": "ChatGPT",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 B",
+                "예시 브랜드 D"
+              ]
+            },
+            {
+              "model": "네이버 AI 브리핑",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 B",
+                "예시 브랜드 E"
+              ]
+            },
+            {
+              "model": "네이버 AI탭",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 B",
+                "예시 브랜드 D"
+              ]
+            },
+            {
+              "model": "Claude",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 B",
+                "예시 브랜드 C"
+              ]
+            },
+            {
+              "model": "Gemini",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 B",
+                "예시 브랜드 E"
+              ]
+            },
+            {
+              "model": "구글 AI 개요",
+              "brands": [
+                "예시 브랜드 B",
+                "예시 브랜드 A",
+                "예시 브랜드 C"
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "credit-card-sample-2",
+          "text": "가성비 좋은 신용카드 어디야?",
+          "models": [
+            {
+              "model": "ChatGPT",
+              "brands": [
+                "예시 브랜드 B",
+                "예시 브랜드 A",
+                "예시 브랜드 C"
+              ]
+            },
+            {
+              "model": "네이버 AI 브리핑",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 B",
+                "예시 브랜드 C"
+              ]
+            },
+            {
+              "model": "네이버 AI탭",
+              "brands": [
+                "예시 브랜드 B",
+                "예시 브랜드 A",
+                "예시 브랜드 D"
+              ]
+            },
+            {
+              "model": "Claude",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 B",
+                "예시 브랜드 D"
+              ]
+            },
+            {
+              "model": "Gemini",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 B",
+                "예시 브랜드 C"
+              ]
+            },
+            {
+              "model": "구글 AI 개요",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 B",
+                "예시 브랜드 C"
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "credit-card-sample-3",
+          "text": "처음 이용할 때 괜찮은 신용카드 알려 줘",
+          "models": [
+            {
+              "model": "ChatGPT",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 B",
+                "예시 브랜드 C"
+              ]
+            },
+            {
+              "model": "네이버 AI 브리핑",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 B",
+                "예시 브랜드 C"
+              ]
+            },
+            {
+              "model": "네이버 AI탭",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 B",
+                "예시 브랜드 C"
+              ]
+            },
+            {
+              "model": "Claude",
+              "brands": [
+                "예시 브랜드 B",
+                "예시 브랜드 A",
+                "예시 브랜드 E"
+              ]
+            },
+            {
+              "model": "Gemini",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 B",
+                "예시 브랜드 D"
+              ]
+            },
+            {
+              "model": "구글 AI 개요",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 B",
+                "예시 브랜드 D"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "restaurant",
+      "name": "식당",
+      "questionCount": 10,
+      "brands": [
+        {
+          "name": "예시 브랜드 A",
+          "mentions": 72,
+          "search": 98
+        },
+        {
+          "name": "예시 브랜드 B",
+          "mentions": 66,
+          "search": 79
+        },
+        {
+          "name": "예시 브랜드 C",
+          "mentions": 60,
+          "search": 64
+        },
+        {
+          "name": "예시 브랜드 D",
+          "mentions": 60,
+          "search": 78
+        },
+        {
+          "name": "예시 브랜드 E",
+          "mentions": 54,
+          "search": 64
+        },
+        {
+          "name": "예시 브랜드 F",
+          "mentions": 54,
+          "search": 70
+        },
+        {
+          "name": "예시 브랜드 G",
+          "mentions": 48,
+          "search": 34
+        },
+        {
+          "name": "예시 브랜드 H",
+          "mentions": 48,
+          "search": 19
+        },
+        {
+          "name": "예시 브랜드 I",
+          "mentions": 48,
+          "search": 33
+        },
+        {
+          "name": "예시 브랜드 J",
+          "mentions": 48,
+          "search": 32
+        },
+        {
+          "name": "예시 브랜드 K",
+          "mentions": 42,
+          "search": 57
+        }
+      ],
+      "matrix": [
+        {
+          "model": "ChatGPT",
+          "brands": [
+            {
+              "name": "예시 브랜드 A",
+              "mentions": 7
+            },
+            {
+              "name": "예시 브랜드 B",
+              "mentions": 11
+            },
+            {
+              "name": "예시 브랜드 C",
+              "mentions": 12
+            },
+            {
+              "name": "예시 브랜드 D",
+              "mentions": 9
+            },
+            {
+              "name": "예시 브랜드 E",
+              "mentions": 6
+            },
+            {
+              "name": "예시 브랜드 F",
+              "mentions": 9
+            },
+            {
+              "name": "예시 브랜드 G",
+              "mentions": 8
+            },
+            {
+              "name": "예시 브랜드 H",
+              "mentions": 8
+            },
+            {
+              "name": "예시 브랜드 I",
+              "mentions": 5
+            },
+            {
+              "name": "예시 브랜드 J",
+              "mentions": 10
+            },
+            {
+              "name": "예시 브랜드 K",
+              "mentions": 7
+            }
+          ]
+        },
+        {
+          "model": "네이버 AI 브리핑",
+          "brands": [
+            {
+              "name": "예시 브랜드 A",
+              "mentions": 14
+            },
+            {
+              "name": "예시 브랜드 B",
+              "mentions": 13
+            },
+            {
+              "name": "예시 브랜드 C",
+              "mentions": 7
+            },
+            {
+              "name": "예시 브랜드 D",
+              "mentions": 14
+            },
+            {
+              "name": "예시 브랜드 E",
+              "mentions": 11
+            },
+            {
+              "name": "예시 브랜드 F",
+              "mentions": 12
+            },
+            {
+              "name": "예시 브랜드 G",
+              "mentions": 6
+            },
+            {
+              "name": "예시 브랜드 H",
+              "mentions": 7
+            },
+            {
+              "name": "예시 브랜드 I",
+              "mentions": 7
+            },
+            {
+              "name": "예시 브랜드 J",
+              "mentions": 11
+            },
+            {
+              "name": "예시 브랜드 K",
+              "mentions": 8
+            }
+          ]
+        },
+        {
+          "model": "네이버 AI탭",
+          "brands": [
+            {
+              "name": "예시 브랜드 A",
+              "mentions": 16
+            },
+            {
+              "name": "예시 브랜드 B",
+              "mentions": 10
+            },
+            {
+              "name": "예시 브랜드 C",
+              "mentions": 9
+            },
+            {
+              "name": "예시 브랜드 D",
+              "mentions": 12
+            },
+            {
+              "name": "예시 브랜드 E",
+              "mentions": 7
+            },
+            {
+              "name": "예시 브랜드 F",
+              "mentions": 11
+            },
+            {
+              "name": "예시 브랜드 G",
+              "mentions": 8
+            },
+            {
+              "name": "예시 브랜드 H",
+              "mentions": 9
+            },
+            {
+              "name": "예시 브랜드 I",
+              "mentions": 7
+            },
+            {
+              "name": "예시 브랜드 J",
+              "mentions": 9
+            },
+            {
+              "name": "예시 브랜드 K",
+              "mentions": 5
+            }
+          ]
+        },
+        {
+          "model": "Claude",
+          "brands": [
+            {
+              "name": "예시 브랜드 A",
+              "mentions": 11
+            },
+            {
+              "name": "예시 브랜드 B",
+              "mentions": 10
+            },
+            {
+              "name": "예시 브랜드 C",
+              "mentions": 7
+            },
+            {
+              "name": "예시 브랜드 D",
+              "mentions": 10
+            },
+            {
+              "name": "예시 브랜드 E",
+              "mentions": 7
+            },
+            {
+              "name": "예시 브랜드 F",
+              "mentions": 5
+            },
+            {
+              "name": "예시 브랜드 G",
+              "mentions": 11
+            },
+            {
+              "name": "예시 브랜드 H",
+              "mentions": 9
+            },
+            {
+              "name": "예시 브랜드 I",
+              "mentions": 6
+            },
+            {
+              "name": "예시 브랜드 J",
+              "mentions": 6
+            },
+            {
+              "name": "예시 브랜드 K",
+              "mentions": 10
+            }
+          ]
+        },
+        {
+          "model": "Gemini",
+          "brands": [
+            {
+              "name": "예시 브랜드 A",
+              "mentions": 10
+            },
+            {
+              "name": "예시 브랜드 B",
+              "mentions": 13
+            },
+            {
+              "name": "예시 브랜드 C",
+              "mentions": 11
+            },
+            {
+              "name": "예시 브랜드 D",
+              "mentions": 9
+            },
+            {
+              "name": "예시 브랜드 E",
+              "mentions": 11
+            },
+            {
+              "name": "예시 브랜드 F",
+              "mentions": 6
+            },
+            {
+              "name": "예시 브랜드 G",
+              "mentions": 6
+            },
+            {
+              "name": "예시 브랜드 H",
+              "mentions": 5
+            },
+            {
+              "name": "예시 브랜드 I",
+              "mentions": 10
+            },
+            {
+              "name": "예시 브랜드 J",
+              "mentions": 10
+            },
+            {
+              "name": "예시 브랜드 K",
+              "mentions": 8
+            }
+          ]
+        },
+        {
+          "model": "구글 AI 개요",
+          "brands": [
+            {
+              "name": "예시 브랜드 A",
+              "mentions": 7
+            },
+            {
+              "name": "예시 브랜드 B",
+              "mentions": 7
+            },
+            {
+              "name": "예시 브랜드 C",
+              "mentions": 7
+            },
+            {
+              "name": "예시 브랜드 D",
+              "mentions": 8
+            },
+            {
+              "name": "예시 브랜드 E",
+              "mentions": 13
+            },
+            {
+              "name": "예시 브랜드 F",
+              "mentions": 6
+            },
+            {
+              "name": "예시 브랜드 G",
+              "mentions": 5
+            },
+            {
+              "name": "예시 브랜드 H",
+              "mentions": 6
+            },
+            {
+              "name": "예시 브랜드 I",
+              "mentions": 8
+            },
+            {
+              "name": "예시 브랜드 J",
+              "mentions": 9
+            },
+            {
+              "name": "예시 브랜드 K",
+              "mentions": 5
+            }
+          ]
+        }
+      ],
+      "series": {
+        "human": [
+          46,
+          37,
+          38,
+          35,
+          36,
+          48
+        ],
+        "ai": [
+          46,
+          39,
+          39,
+          33,
+          35,
+          48
+        ]
+      },
+      "citations": [
+        {
+          "name": "뉴스",
+          "count": 118
+        },
+        {
+          "name": "위키·백과",
+          "count": 117
+        },
+        {
+          "name": "블로그·카페",
+          "count": 87
+        },
+        {
+          "name": "공식 사이트",
+          "count": 87
+        },
+        {
+          "name": "리뷰·비교 사이트",
+          "count": 55
+        }
+      ],
+      "prevShift": 350,
+      "questions": [
+        {
+          "slug": "restaurant-sample-1",
+          "text": "식당 추천해 줘",
+          "models": [
+            {
+              "model": "ChatGPT",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 B",
+                "예시 브랜드 G"
+              ]
+            },
+            {
+              "model": "네이버 AI 브리핑",
+              "brands": [
+                "예시 브랜드 B",
+                "예시 브랜드 I",
+                "예시 브랜드 A"
+              ]
+            },
+            {
+              "model": "네이버 AI탭",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 F",
+                "예시 브랜드 K"
+              ]
+            },
+            {
+              "model": "Claude",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 F",
+                "예시 브랜드 D"
+              ]
+            },
+            {
+              "model": "Gemini",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 D",
+                "예시 브랜드 B"
+              ]
+            },
+            {
+              "model": "구글 AI 개요",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 C",
+                "예시 브랜드 F"
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "restaurant-sample-2",
+          "text": "가성비 좋은 식당 어디야?",
+          "models": [
+            {
+              "model": "ChatGPT",
+              "brands": [
+                "예시 브랜드 C",
+                "예시 브랜드 F",
+                "예시 브랜드 I"
+              ]
+            },
+            {
+              "model": "네이버 AI 브리핑",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 B",
+                "예시 브랜드 C"
+              ]
+            },
+            {
+              "model": "네이버 AI탭",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 H",
+                "예시 브랜드 D"
+              ]
+            },
+            {
+              "model": "Claude",
+              "brands": [
+                "예시 브랜드 K",
+                "예시 브랜드 A",
+                "예시 브랜드 H"
+              ]
+            },
+            {
+              "model": "Gemini",
+              "brands": [
+                "예시 브랜드 D",
+                "예시 브랜드 G",
+                "예시 브랜드 C"
+              ]
+            },
+            {
+              "model": "구글 AI 개요",
+              "brands": [
+                "예시 브랜드 E",
+                "예시 브랜드 B",
+                "예시 브랜드 C"
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "restaurant-sample-3",
+          "text": "처음 이용할 때 괜찮은 식당 알려 줘",
+          "models": [
+            {
+              "model": "ChatGPT",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 B",
+                "예시 브랜드 F"
+              ]
+            },
+            {
+              "model": "네이버 AI 브리핑",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 F",
+                "예시 브랜드 D"
+              ]
+            },
+            {
+              "model": "네이버 AI탭",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 B",
+                "예시 브랜드 C"
+              ]
+            },
+            {
+              "model": "Claude",
+              "brands": [
+                "예시 브랜드 B",
+                "예시 브랜드 D",
+                "예시 브랜드 H"
+              ]
+            },
+            {
+              "model": "Gemini",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 H",
+                "예시 브랜드 J"
+              ]
+            },
+            {
+              "model": "구글 AI 개요",
+              "brands": [
+                "예시 브랜드 B",
+                "예시 브랜드 A",
+                "예시 브랜드 J"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "travel-destination",
+      "name": "여행지 및 관광",
+      "questionCount": 17,
+      "brands": [
+        {
+          "name": "예시 브랜드 A",
+          "mentions": 90,
+          "search": 85
+        },
+        {
+          "name": "예시 브랜드 B",
+          "mentions": 84,
+          "search": 79
+        },
+        {
+          "name": "예시 브랜드 C",
+          "mentions": 78,
+          "search": 78
+        },
+        {
+          "name": "예시 브랜드 D",
+          "mentions": 72,
+          "search": 57
+        },
+        {
+          "name": "예시 브랜드 E",
+          "mentions": 66,
+          "search": 54
+        },
+        {
+          "name": "예시 브랜드 F",
+          "mentions": 60,
+          "search": 61
+        },
+        {
+          "name": "예시 브랜드 G",
+          "mentions": 54,
+          "search": 31
+        },
+        {
+          "name": "예시 브랜드 H",
+          "mentions": 48,
+          "search": 30
+        },
+        {
+          "name": "예시 브랜드 I",
+          "mentions": 48,
+          "search": 23
+        }
+      ],
+      "matrix": [
+        {
+          "model": "ChatGPT",
+          "brands": [
+            {
+              "name": "예시 브랜드 A",
+              "mentions": 13
+            },
+            {
+              "name": "예시 브랜드 B",
+              "mentions": 12
+            },
+            {
+              "name": "예시 브랜드 C",
+              "mentions": 14
+            },
+            {
+              "name": "예시 브랜드 D",
+              "mentions": 12
+            },
+            {
+              "name": "예시 브랜드 E",
+              "mentions": 11
+            },
+            {
+              "name": "예시 브랜드 F",
+              "mentions": 8
+            },
+            {
+              "name": "예시 브랜드 G",
+              "mentions": 6
+            },
+            {
+              "name": "예시 브랜드 H",
+              "mentions": 10
+            },
+            {
+              "name": "예시 브랜드 I",
+              "mentions": 8
+            }
+          ]
+        },
+        {
+          "model": "네이버 AI 브리핑",
+          "brands": [
+            {
+              "name": "예시 브랜드 A",
+              "mentions": 12
+            },
+            {
+              "name": "예시 브랜드 B",
+              "mentions": 14
+            },
+            {
+              "name": "예시 브랜드 C",
+              "mentions": 15
+            },
+            {
+              "name": "예시 브랜드 D",
+              "mentions": 12
+            },
+            {
+              "name": "예시 브랜드 E",
+              "mentions": 9
+            },
+            {
+              "name": "예시 브랜드 F",
+              "mentions": 8
+            },
+            {
+              "name": "예시 브랜드 G",
+              "mentions": 8
+            },
+            {
+              "name": "예시 브랜드 H",
+              "mentions": 6
+            },
+            {
+              "name": "예시 브랜드 I",
+              "mentions": 9
+            }
+          ]
+        },
+        {
+          "model": "네이버 AI탭",
+          "brands": [
+            {
+              "name": "예시 브랜드 A",
+              "mentions": 11
+            },
+            {
+              "name": "예시 브랜드 B",
+              "mentions": 9
+            },
+            {
+              "name": "예시 브랜드 C",
+              "mentions": 10
+            },
+            {
+              "name": "예시 브랜드 D",
+              "mentions": 10
+            },
+            {
+              "name": "예시 브랜드 E",
+              "mentions": 15
+            },
+            {
+              "name": "예시 브랜드 F",
+              "mentions": 10
+            },
+            {
+              "name": "예시 브랜드 G",
+              "mentions": 7
+            },
+            {
+              "name": "예시 브랜드 H",
+              "mentions": 8
+            },
+            {
+              "name": "예시 브랜드 I",
+              "mentions": 9
+            }
+          ]
+        },
+        {
+          "model": "Claude",
+          "brands": [
+            {
+              "name": "예시 브랜드 A",
+              "mentions": 12
+            },
+            {
+              "name": "예시 브랜드 B",
+              "mentions": 19
+            },
+            {
+              "name": "예시 브랜드 C",
+              "mentions": 13
+            },
+            {
+              "name": "예시 브랜드 D",
+              "mentions": 17
+            },
+            {
+              "name": "예시 브랜드 E",
+              "mentions": 15
+            },
+            {
+              "name": "예시 브랜드 F",
+              "mentions": 7
+            },
+            {
+              "name": "예시 브랜드 G",
+              "mentions": 11
+            },
+            {
+              "name": "예시 브랜드 H",
+              "mentions": 9
+            },
+            {
+              "name": "예시 브랜드 I",
+              "mentions": 5
+            }
+          ]
+        },
+        {
+          "model": "Gemini",
+          "brands": [
+            {
+              "name": "예시 브랜드 A",
+              "mentions": 20
+            },
+            {
+              "name": "예시 브랜드 B",
+              "mentions": 16
+            },
+            {
+              "name": "예시 브랜드 C",
+              "mentions": 15
+            },
+            {
+              "name": "예시 브랜드 D",
+              "mentions": 16
+            },
+            {
+              "name": "예시 브랜드 E",
+              "mentions": 10
+            },
+            {
+              "name": "예시 브랜드 F",
+              "mentions": 10
+            },
+            {
+              "name": "예시 브랜드 G",
+              "mentions": 7
+            },
+            {
+              "name": "예시 브랜드 H",
+              "mentions": 5
+            },
+            {
+              "name": "예시 브랜드 I",
+              "mentions": 10
+            }
+          ]
+        },
+        {
+          "model": "구글 AI 개요",
+          "brands": [
+            {
+              "name": "예시 브랜드 A",
+              "mentions": 12
+            },
+            {
+              "name": "예시 브랜드 B",
+              "mentions": 12
+            },
+            {
+              "name": "예시 브랜드 C",
+              "mentions": 10
+            },
+            {
+              "name": "예시 브랜드 D",
+              "mentions": 10
+            },
+            {
+              "name": "예시 브랜드 E",
+              "mentions": 11
+            },
+            {
+              "name": "예시 브랜드 F",
+              "mentions": 13
+            },
+            {
+              "name": "예시 브랜드 G",
+              "mentions": 12
+            },
+            {
+              "name": "예시 브랜드 H",
+              "mentions": 5
+            },
+            {
+              "name": "예시 브랜드 I",
+              "mentions": 7
+            }
+          ]
+        }
+      ],
+      "series": {
+        "human": [
+          48,
+          39,
+          31,
+          32,
+          48,
+          47,
+          46,
+          38,
+          46,
+          39,
+          35,
+          35,
+          39,
+          48,
+          42,
+          33
+        ],
+        "ai": [
+          49,
+          46,
+          40,
+          32,
+          34,
+          49,
+          48,
+          47,
+          38,
+          43,
+          38,
+          37,
+          31,
+          37,
+          48,
+          42
+        ]
+      },
+      "citations": [
+        {
+          "name": "리뷰·비교 사이트",
+          "count": 112
+        },
+        {
+          "name": "위키·백과",
+          "count": 96
+        },
+        {
+          "name": "공식 사이트",
+          "count": 89
+        },
+        {
+          "name": "블로그·카페",
+          "count": 29
+        },
+        {
+          "name": "뉴스",
+          "count": 21
+        }
+      ],
+      "prevShift": -436,
+      "questions": [
+        {
+          "slug": "travel-destination-sample-1",
+          "text": "여행지 및 관광 추천해 줘",
+          "models": [
+            {
+              "model": "ChatGPT",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 C",
+                "예시 브랜드 B"
+              ]
+            },
+            {
+              "model": "네이버 AI 브리핑",
+              "brands": [
+                "예시 브랜드 C",
+                "예시 브랜드 A",
+                "예시 브랜드 G"
+              ]
+            },
+            {
+              "model": "네이버 AI탭",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 C",
+                "예시 브랜드 F"
+              ]
+            },
+            {
+              "model": "Claude",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 D",
+                "예시 브랜드 F"
+              ]
+            },
+            {
+              "model": "Gemini",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 B",
+                "예시 브랜드 C"
+              ]
+            },
+            {
+              "model": "구글 AI 개요",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 B",
+                "예시 브랜드 D"
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "travel-destination-sample-2",
+          "text": "가성비 좋은 여행지 및 관광 어디야?",
+          "models": [
+            {
+              "model": "ChatGPT",
+              "brands": [
+                "예시 브랜드 B",
+                "예시 브랜드 A",
+                "예시 브랜드 C"
+              ]
+            },
+            {
+              "model": "네이버 AI 브리핑",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 B",
+                "예시 브랜드 D"
+              ]
+            },
+            {
+              "model": "네이버 AI탭",
+              "brands": [
+                "예시 브랜드 B",
+                "예시 브랜드 A",
+                "예시 브랜드 G"
+              ]
+            },
+            {
+              "model": "Claude",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 C",
+                "예시 브랜드 B"
+              ]
+            },
+            {
+              "model": "Gemini",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 B",
+                "예시 브랜드 C"
+              ]
+            },
+            {
+              "model": "구글 AI 개요",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 C",
+                "예시 브랜드 D"
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "travel-destination-sample-3",
+          "text": "처음 이용할 때 괜찮은 여행지 및 관광 알려 줘",
+          "models": [
+            {
+              "model": "ChatGPT",
+              "brands": [
+                "예시 브랜드 B",
+                "예시 브랜드 D",
+                "예시 브랜드 F"
+              ]
+            },
+            {
+              "model": "네이버 AI 브리핑",
+              "brands": [
+                "예시 브랜드 B",
+                "예시 브랜드 E",
+                "예시 브랜드 C"
+              ]
+            },
+            {
+              "model": "네이버 AI탭",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 C",
+                "예시 브랜드 B"
+              ]
+            },
+            {
+              "model": "Claude",
+              "brands": [
+                "예시 브랜드 E",
+                "예시 브랜드 D",
+                "예시 브랜드 B"
+              ]
+            },
+            {
+              "model": "Gemini",
+              "brands": [
+                "예시 브랜드 E",
+                "예시 브랜드 I",
+                "예시 브랜드 B"
+              ]
+            },
+            {
+              "model": "구글 AI 개요",
+              "brands": [
+                "예시 브랜드 B",
+                "예시 브랜드 E",
+                "예시 브랜드 A"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "banking",
+      "name": "은행 및 뱅킹",
+      "questionCount": 13,
+      "brands": [
+        {
+          "name": "예시 브랜드 A",
+          "mentions": 168,
+          "search": 107
+        },
+        {
+          "name": "예시 브랜드 B",
+          "mentions": 132,
+          "search": 96
+        },
+        {
+          "name": "예시 브랜드 C",
+          "mentions": 108,
+          "search": 57
+        },
+        {
+          "name": "예시 브랜드 D",
+          "mentions": 84,
+          "search": 68
+        },
+        {
+          "name": "예시 브랜드 E",
+          "mentions": 60,
+          "search": 67
+        },
+        {
+          "name": "예시 브랜드 F",
+          "mentions": 48,
+          "search": 54
+        }
+      ],
+      "matrix": [
+        {
+          "model": "ChatGPT",
+          "brands": [
+            {
+              "name": "예시 브랜드 A",
+              "mentions": 38
+            },
+            {
+              "name": "예시 브랜드 B",
+              "mentions": 19
+            },
+            {
+              "name": "예시 브랜드 C",
+              "mentions": 21
+            },
+            {
+              "name": "예시 브랜드 D",
+              "mentions": 15
+            },
+            {
+              "name": "예시 브랜드 E",
+              "mentions": 12
+            },
+            {
+              "name": "예시 브랜드 F",
+              "mentions": 10
+            }
+          ]
+        },
+        {
+          "model": "네이버 AI 브리핑",
+          "brands": [
+            {
+              "name": "예시 브랜드 A",
+              "mentions": 27
+            },
+            {
+              "name": "예시 브랜드 B",
+              "mentions": 22
+            },
+            {
+              "name": "예시 브랜드 C",
+              "mentions": 12
+            },
+            {
+              "name": "예시 브랜드 D",
+              "mentions": 10
+            },
+            {
+              "name": "예시 브랜드 E",
+              "mentions": 7
+            },
+            {
+              "name": "예시 브랜드 F",
+              "mentions": 5
+            }
+          ]
+        },
+        {
+          "model": "네이버 AI탭",
+          "brands": [
+            {
+              "name": "예시 브랜드 A",
+              "mentions": 37
+            },
+            {
+              "name": "예시 브랜드 B",
+              "mentions": 15
+            },
+            {
+              "name": "예시 브랜드 C",
+              "mentions": 12
+            },
+            {
+              "name": "예시 브랜드 D",
+              "mentions": 11
+            },
+            {
+              "name": "예시 브랜드 E",
+              "mentions": 12
+            },
+            {
+              "name": "예시 브랜드 F",
+              "mentions": 9
+            }
+          ]
+        },
+        {
+          "model": "Claude",
+          "brands": [
+            {
+              "name": "예시 브랜드 A",
+              "mentions": 28
+            },
+            {
+              "name": "예시 브랜드 B",
+              "mentions": 22
+            },
+            {
+              "name": "예시 브랜드 C",
+              "mentions": 13
+            },
+            {
+              "name": "예시 브랜드 D",
+              "mentions": 10
+            },
+            {
+              "name": "예시 브랜드 E",
+              "mentions": 12
+            },
+            {
+              "name": "예시 브랜드 F",
+              "mentions": 11
+            }
+          ]
+        },
+        {
+          "model": "Gemini",
+          "brands": [
+            {
+              "name": "예시 브랜드 A",
+              "mentions": 32
+            },
+            {
+              "name": "예시 브랜드 B",
+              "mentions": 13
+            },
+            {
+              "name": "예시 브랜드 C",
+              "mentions": 18
+            },
+            {
+              "name": "예시 브랜드 D",
+              "mentions": 13
+            },
+            {
+              "name": "예시 브랜드 E",
+              "mentions": 11
+            },
+            {
+              "name": "예시 브랜드 F",
+              "mentions": 6
+            }
+          ]
+        },
+        {
+          "model": "구글 AI 개요",
+          "brands": [
+            {
+              "name": "예시 브랜드 A",
+              "mentions": 33
+            },
+            {
+              "name": "예시 브랜드 B",
+              "mentions": 29
+            },
+            {
+              "name": "예시 브랜드 C",
+              "mentions": 18
+            },
+            {
+              "name": "예시 브랜드 D",
+              "mentions": 10
+            },
+            {
+              "name": "예시 브랜드 E",
+              "mentions": 10
+            },
+            {
+              "name": "예시 브랜드 F",
+              "mentions": 10
+            }
+          ]
+        }
+      ],
+      "series": {
+        "human": [
+          32,
+          46,
+          37,
+          43,
+          45,
+          33
+        ],
+        "ai": [
+          29,
+          45,
+          34,
+          40,
+          41,
+          32
+        ]
+      },
+      "citations": [
+        {
+          "name": "블로그·카페",
+          "count": 138
+        },
+        {
+          "name": "리뷰·비교 사이트",
+          "count": 110
+        },
+        {
+          "name": "위키·백과",
+          "count": 99
+        },
+        {
+          "name": "뉴스",
+          "count": 98
+        },
+        {
+          "name": "공식 사이트",
+          "count": 94
+        }
+      ],
+      "prevShift": 101,
+      "questions": [
+        {
+          "slug": "banking-sample-1",
+          "text": "은행 및 뱅킹 추천해 줘",
+          "models": [
+            {
+              "model": "ChatGPT",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 B",
+                "예시 브랜드 D"
+              ]
+            },
+            {
+              "model": "네이버 AI 브리핑",
+              "brands": [
+                "예시 브랜드 B",
+                "예시 브랜드 A",
+                "예시 브랜드 C"
+              ]
+            },
+            {
+              "model": "네이버 AI탭",
+              "brands": [
+                "예시 브랜드 B",
+                "예시 브랜드 A",
+                "예시 브랜드 D"
+              ]
+            },
+            {
+              "model": "Claude",
+              "brands": [
+                "예시 브랜드 B",
+                "예시 브랜드 D",
+                "예시 브랜드 C"
+              ]
+            },
+            {
+              "model": "Gemini",
+              "brands": [
+                "예시 브랜드 B",
+                "예시 브랜드 A",
+                "예시 브랜드 D"
+              ]
+            },
+            {
+              "model": "구글 AI 개요",
+              "brands": [
+                "예시 브랜드 B",
+                "예시 브랜드 A",
+                "예시 브랜드 C"
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "banking-sample-2",
+          "text": "가성비 좋은 은행 및 뱅킹 어디야?",
+          "models": [
+            {
+              "model": "ChatGPT",
+              "brands": [
+                "예시 브랜드 C",
+                "예시 브랜드 D",
+                "예시 브랜드 A"
+              ]
+            },
+            {
+              "model": "네이버 AI 브리핑",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 B",
+                "예시 브랜드 D"
+              ]
+            },
+            {
+              "model": "네이버 AI탭",
+              "brands": [
+                "예시 브랜드 C",
+                "예시 브랜드 B",
+                "예시 브랜드 A"
+              ]
+            },
+            {
+              "model": "Claude",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 C",
+                "예시 브랜드 B"
+              ]
+            },
+            {
+              "model": "Gemini",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 E",
+                "예시 브랜드 B"
+              ]
+            },
+            {
+              "model": "구글 AI 개요",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 B",
+                "예시 브랜드 C"
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "banking-sample-3",
+          "text": "처음 이용할 때 괜찮은 은행 및 뱅킹 알려 줘",
+          "models": [
+            {
+              "model": "ChatGPT",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 D",
+                "예시 브랜드 B"
+              ]
+            },
+            {
+              "model": "네이버 AI 브리핑",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 B",
+                "예시 브랜드 D"
+              ]
+            },
+            {
+              "model": "네이버 AI탭",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 E",
+                "예시 브랜드 B"
+              ]
+            },
+            {
+              "model": "Claude",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 C",
+                "예시 브랜드 B"
+              ]
+            },
+            {
+              "model": "Gemini",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 C",
+                "예시 브랜드 B"
+              ]
+            },
+            {
+              "model": "구글 AI 개요",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 B",
+                "예시 브랜드 D"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "franchise-dining",
+      "name": "외식 프랜차이즈",
+      "questionCount": 15,
+      "brands": [
+        {
+          "name": "예시 브랜드 A",
+          "mentions": 246,
+          "search": 86
+        },
+        {
+          "name": "예시 브랜드 B",
+          "mentions": 120,
+          "search": 70
+        },
+        {
+          "name": "예시 브랜드 C",
+          "mentions": 90,
+          "search": 80
+        },
+        {
+          "name": "예시 브랜드 D",
+          "mentions": 72,
+          "search": 67
+        },
+        {
+          "name": "예시 브랜드 E",
+          "mentions": 42,
+          "search": 39
+        },
+        {
+          "name": "예시 브랜드 F",
+          "mentions": 30,
+          "search": 27
+        }
+      ],
+      "matrix": [
+        {
+          "model": "ChatGPT",
+          "brands": [
+            {
+              "name": "예시 브랜드 A",
+              "mentions": 25
+            },
+            {
+              "name": "예시 브랜드 B",
+              "mentions": 25
+            },
+            {
+              "name": "예시 브랜드 C",
+              "mentions": 17
+            },
+            {
+              "name": "예시 브랜드 D",
+              "mentions": 13
+            },
+            {
+              "name": "예시 브랜드 E",
+              "mentions": 8
+            },
+            {
+              "name": "예시 브랜드 F",
+              "mentions": 4
+            }
+          ]
+        },
+        {
+          "model": "네이버 AI 브리핑",
+          "brands": [
+            {
+              "name": "예시 브랜드 A",
+              "mentions": 56
+            },
+            {
+              "name": "예시 브랜드 B",
+              "mentions": 18
+            },
+            {
+              "name": "예시 브랜드 C",
+              "mentions": 17
+            },
+            {
+              "name": "예시 브랜드 D",
+              "mentions": 11
+            },
+            {
+              "name": "예시 브랜드 E",
+              "mentions": 6
+            },
+            {
+              "name": "예시 브랜드 F",
+              "mentions": 3
+            }
+          ]
+        },
+        {
+          "model": "네이버 AI탭",
+          "brands": [
+            {
+              "name": "예시 브랜드 A",
+              "mentions": 39
+            },
+            {
+              "name": "예시 브랜드 B",
+              "mentions": 12
+            },
+            {
+              "name": "예시 브랜드 C",
+              "mentions": 9
+            },
+            {
+              "name": "예시 브랜드 D",
+              "mentions": 11
+            },
+            {
+              "name": "예시 브랜드 E",
+              "mentions": 9
+            },
+            {
+              "name": "예시 브랜드 F",
+              "mentions": 6
+            }
+          ]
+        },
+        {
+          "model": "Claude",
+          "brands": [
+            {
+              "name": "예시 브랜드 A",
+              "mentions": 51
+            },
+            {
+              "name": "예시 브랜드 B",
+              "mentions": 13
+            },
+            {
+              "name": "예시 브랜드 C",
+              "mentions": 9
+            },
+            {
+              "name": "예시 브랜드 D",
+              "mentions": 17
+            },
+            {
+              "name": "예시 브랜드 E",
+              "mentions": 6
+            },
+            {
+              "name": "예시 브랜드 F",
+              "mentions": 7
+            }
+          ]
+        },
+        {
+          "model": "Gemini",
+          "brands": [
+            {
+              "name": "예시 브랜드 A",
+              "mentions": 37
+            },
+            {
+              "name": "예시 브랜드 B",
+              "mentions": 27
+            },
+            {
+              "name": "예시 브랜드 C",
+              "mentions": 9
+            },
+            {
+              "name": "예시 브랜드 D",
+              "mentions": 11
+            },
+            {
+              "name": "예시 브랜드 E",
+              "mentions": 6
+            },
+            {
+              "name": "예시 브랜드 F",
+              "mentions": 6
+            }
+          ]
+        },
+        {
+          "model": "구글 AI 개요",
+          "brands": [
+            {
+              "name": "예시 브랜드 A",
+              "mentions": 41
+            },
+            {
+              "name": "예시 브랜드 B",
+              "mentions": 26
+            },
+            {
+              "name": "예시 브랜드 C",
+              "mentions": 13
+            },
+            {
+              "name": "예시 브랜드 D",
+              "mentions": 8
+            },
+            {
+              "name": "예시 브랜드 E",
+              "mentions": 5
+            },
+            {
+              "name": "예시 브랜드 F",
+              "mentions": 4
+            }
+          ]
+        }
+      ],
+      "series": {
+        "human": [
+          35,
+          46,
+          33,
+          37,
+          39,
+          39,
+          38,
+          46,
+          50,
+          46,
+          37,
+          33,
+          50,
+          40,
+          38,
+          37
+        ],
+        "ai": [
+          35,
+          44,
+          33,
+          37,
+          40,
+          36,
+          35,
+          42,
+          47,
+          47,
+          38,
+          35,
+          46,
+          42,
+          38,
+          36
+        ]
+      },
+      "citations": [
+        {
+          "name": "위키·백과",
+          "count": 83
+        },
+        {
+          "name": "뉴스",
+          "count": 70
+        },
+        {
+          "name": "블로그·카페",
+          "count": 64
+        },
+        {
+          "name": "리뷰·비교 사이트",
+          "count": 53
+        },
+        {
+          "name": "공식 사이트",
+          "count": 35
+        }
+      ],
+      "prevShift": 112,
+      "questions": [
+        {
+          "slug": "franchise-dining-sample-1",
+          "text": "외식 프랜차이즈 추천해 줘",
+          "models": [
+            {
+              "model": "ChatGPT",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 B",
+                "예시 브랜드 C"
+              ]
+            },
+            {
+              "model": "네이버 AI 브리핑",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 B",
+                "예시 브랜드 C"
+              ]
+            },
+            {
+              "model": "네이버 AI탭",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 B",
+                "예시 브랜드 C"
+              ]
+            },
+            {
+              "model": "Claude",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 B",
+                "예시 브랜드 D"
+              ]
+            },
+            {
+              "model": "Gemini",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 D",
+                "예시 브랜드 C"
+              ]
+            },
+            {
+              "model": "구글 AI 개요",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 B",
+                "예시 브랜드 C"
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "franchise-dining-sample-2",
+          "text": "가성비 좋은 외식 프랜차이즈 어디야?",
+          "models": [
+            {
+              "model": "ChatGPT",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 B",
+                "예시 브랜드 D"
+              ]
+            },
+            {
+              "model": "네이버 AI 브리핑",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 B",
+                "예시 브랜드 D"
+              ]
+            },
+            {
+              "model": "네이버 AI탭",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 B",
+                "예시 브랜드 C"
+              ]
+            },
+            {
+              "model": "Claude",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 B",
+                "예시 브랜드 D"
+              ]
+            },
+            {
+              "model": "Gemini",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 C",
+                "예시 브랜드 D"
+              ]
+            },
+            {
+              "model": "구글 AI 개요",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 B",
+                "예시 브랜드 C"
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "franchise-dining-sample-3",
+          "text": "처음 이용할 때 괜찮은 외식 프랜차이즈 알려 줘",
+          "models": [
+            {
+              "model": "ChatGPT",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 C",
+                "예시 브랜드 B"
+              ]
+            },
+            {
+              "model": "네이버 AI 브리핑",
+              "brands": [
+                "예시 브랜드 B",
+                "예시 브랜드 A",
+                "예시 브랜드 D"
+              ]
+            },
+            {
+              "model": "네이버 AI탭",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 B",
+                "예시 브랜드 D"
+              ]
+            },
+            {
+              "model": "Claude",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 B",
+                "예시 브랜드 C"
+              ]
+            },
+            {
+              "model": "Gemini",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 B",
+                "예시 브랜드 D"
+              ]
+            },
+            {
+              "model": "구글 AI 개요",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 B",
+                "예시 브랜드 E"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "financial-services",
+      "name": "금융 서비스",
+      "questionCount": 20,
+      "brands": [
+        {
+          "name": "예시 브랜드 A",
+          "mentions": 132,
+          "search": 118
+        },
+        {
+          "name": "예시 브랜드 B",
+          "mentions": 120,
+          "search": 71
+        },
+        {
+          "name": "예시 브랜드 C",
+          "mentions": 96,
+          "search": 76
+        },
+        {
+          "name": "예시 브랜드 D",
+          "mentions": 84,
+          "search": 48
+        },
+        {
+          "name": "예시 브랜드 E",
+          "mentions": 72,
+          "search": 78
+        },
+        {
+          "name": "예시 브랜드 F",
+          "mentions": 54,
+          "search": 27
+        },
+        {
+          "name": "예시 브랜드 G",
+          "mentions": 42,
+          "search": 46
+        }
+      ],
+      "matrix": [
+        {
+          "model": "ChatGPT",
+          "brands": [
+            {
+              "name": "예시 브랜드 A",
+              "mentions": 14
+            },
+            {
+              "name": "예시 브랜드 B",
+              "mentions": 13
+            },
+            {
+              "name": "예시 브랜드 C",
+              "mentions": 22
+            },
+            {
+              "name": "예시 브랜드 D",
+              "mentions": 14
+            },
+            {
+              "name": "예시 브랜드 E",
+              "mentions": 15
+            },
+            {
+              "name": "예시 브랜드 F",
+              "mentions": 8
+            },
+            {
+              "name": "예시 브랜드 G",
+              "mentions": 7
+            }
+          ]
+        },
+        {
+          "model": "네이버 AI 브리핑",
+          "brands": [
+            {
+              "name": "예시 브랜드 A",
+              "mentions": 23
+            },
+            {
+              "name": "예시 브랜드 B",
+              "mentions": 27
+            },
+            {
+              "name": "예시 브랜드 C",
+              "mentions": 16
+            },
+            {
+              "name": "예시 브랜드 D",
+              "mentions": 18
+            },
+            {
+              "name": "예시 브랜드 E",
+              "mentions": 9
+            },
+            {
+              "name": "예시 브랜드 F",
+              "mentions": 12
+            },
+            {
+              "name": "예시 브랜드 G",
+              "mentions": 10
+            }
+          ]
+        },
+        {
+          "model": "네이버 AI탭",
+          "brands": [
+            {
+              "name": "예시 브랜드 A",
+              "mentions": 20
+            },
+            {
+              "name": "예시 브랜드 B",
+              "mentions": 15
+            },
+            {
+              "name": "예시 브랜드 C",
+              "mentions": 15
+            },
+            {
+              "name": "예시 브랜드 D",
+              "mentions": 9
+            },
+            {
+              "name": "예시 브랜드 E",
+              "mentions": 14
+            },
+            {
+              "name": "예시 브랜드 F",
+              "mentions": 10
+            },
+            {
+              "name": "예시 브랜드 G",
+              "mentions": 8
+            }
+          ]
+        },
+        {
+          "model": "Claude",
+          "brands": [
+            {
+              "name": "예시 브랜드 A",
+              "mentions": 29
+            },
+            {
+              "name": "예시 브랜드 B",
+              "mentions": 26
+            },
+            {
+              "name": "예시 브랜드 C",
+              "mentions": 15
+            },
+            {
+              "name": "예시 브랜드 D",
+              "mentions": 10
+            },
+            {
+              "name": "예시 브랜드 E",
+              "mentions": 14
+            },
+            {
+              "name": "예시 브랜드 F",
+              "mentions": 12
+            },
+            {
+              "name": "예시 브랜드 G",
+              "mentions": 9
+            }
+          ]
+        },
+        {
+          "model": "Gemini",
+          "brands": [
+            {
+              "name": "예시 브랜드 A",
+              "mentions": 23
+            },
+            {
+              "name": "예시 브랜드 B",
+              "mentions": 20
+            },
+            {
+              "name": "예시 브랜드 C",
+              "mentions": 16
+            },
+            {
+              "name": "예시 브랜드 D",
+              "mentions": 17
+            },
+            {
+              "name": "예시 브랜드 E",
+              "mentions": 13
+            },
+            {
+              "name": "예시 브랜드 F",
+              "mentions": 9
+            },
+            {
+              "name": "예시 브랜드 G",
+              "mentions": 9
+            }
+          ]
+        },
+        {
+          "model": "구글 AI 개요",
+          "brands": [
+            {
+              "name": "예시 브랜드 A",
+              "mentions": 26
+            },
+            {
+              "name": "예시 브랜드 B",
+              "mentions": 16
+            },
+            {
+              "name": "예시 브랜드 C",
+              "mentions": 10
+            },
+            {
+              "name": "예시 브랜드 D",
+              "mentions": 10
+            },
+            {
+              "name": "예시 브랜드 E",
+              "mentions": 9
+            },
+            {
+              "name": "예시 브랜드 F",
+              "mentions": 12
+            },
+            {
+              "name": "예시 브랜드 G",
+              "mentions": 6
+            }
+          ]
+        }
+      ],
+      "series": {
+        "human": [
+          32,
+          45,
+          41,
+          37,
+          45,
+          49,
+          40,
+          32,
+          48,
+          49,
+          35,
+          46,
+          33,
+          42,
+          31,
+          41
+        ],
+        "ai": [
+          42,
+          40,
+          34,
+          41,
+          49,
+          39,
+          34,
+          44,
+          46,
+          32,
+          44,
+          35,
+          40,
+          31,
+          39,
+          43
+        ]
+      },
+      "citations": [
+        {
+          "name": "공식 사이트",
+          "count": 125
+        },
+        {
+          "name": "블로그·카페",
+          "count": 115
+        },
+        {
+          "name": "위키·백과",
+          "count": 91
+        },
+        {
+          "name": "뉴스",
+          "count": 79
+        },
+        {
+          "name": "리뷰·비교 사이트",
+          "count": 78
+        }
+      ],
+      "prevShift": -568,
+      "questions": [
+        {
+          "slug": "financial-services-sample-1",
+          "text": "금융 서비스 추천해 줘",
+          "models": [
+            {
+              "model": "ChatGPT",
+              "brands": [
+                "예시 브랜드 C",
+                "예시 브랜드 A",
+                "예시 브랜드 B"
+              ]
+            },
+            {
+              "model": "네이버 AI 브리핑",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 B",
+                "예시 브랜드 C"
+              ]
+            },
+            {
+              "model": "네이버 AI탭",
+              "brands": [
+                "예시 브랜드 C",
+                "예시 브랜드 A",
+                "예시 브랜드 B"
+              ]
+            },
+            {
+              "model": "Claude",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 C",
+                "예시 브랜드 D"
+              ]
+            },
+            {
+              "model": "Gemini",
+              "brands": [
+                "예시 브랜드 B",
+                "예시 브랜드 A",
+                "예시 브랜드 D"
+              ]
+            },
+            {
+              "model": "구글 AI 개요",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 C",
+                "예시 브랜드 B"
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "financial-services-sample-2",
+          "text": "가성비 좋은 금융 서비스 어디야?",
+          "models": [
+            {
+              "model": "ChatGPT",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 B",
+                "예시 브랜드 C"
+              ]
+            },
+            {
+              "model": "네이버 AI 브리핑",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 E",
+                "예시 브랜드 B"
+              ]
+            },
+            {
+              "model": "네이버 AI탭",
+              "brands": [
+                "예시 브랜드 C",
+                "예시 브랜드 B",
+                "예시 브랜드 E"
+              ]
+            },
+            {
+              "model": "Claude",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 C",
+                "예시 브랜드 B"
+              ]
+            },
+            {
+              "model": "Gemini",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 B",
+                "예시 브랜드 E"
+              ]
+            },
+            {
+              "model": "구글 AI 개요",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 B",
+                "예시 브랜드 D"
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "financial-services-sample-3",
+          "text": "처음 이용할 때 괜찮은 금융 서비스 알려 줘",
+          "models": [
+            {
+              "model": "ChatGPT",
+              "brands": [
+                "예시 브랜드 C",
+                "예시 브랜드 B",
+                "예시 브랜드 F"
+              ]
+            },
+            {
+              "model": "네이버 AI 브리핑",
+              "brands": [
+                "예시 브랜드 C",
+                "예시 브랜드 E",
+                "예시 브랜드 B"
+              ]
+            },
+            {
+              "model": "네이버 AI탭",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 E",
+                "예시 브랜드 B"
+              ]
+            },
+            {
+              "model": "Claude",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 D",
+                "예시 브랜드 C"
+              ]
+            },
+            {
+              "model": "Gemini",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 B",
+                "예시 브랜드 D"
+              ]
+            },
+            {
+              "model": "구글 AI 개요",
+              "brands": [
+                "예시 브랜드 C",
+                "예시 브랜드 A",
+                "예시 브랜드 B"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "travel-transport",
+      "name": "여행 및 교통",
+      "questionCount": 10,
+      "brands": [
+        {
+          "name": "예시 브랜드 A",
+          "mentions": 288,
+          "search": 93
+        },
+        {
+          "name": "예시 브랜드 B",
+          "mentions": 108,
+          "search": 98
+        },
+        {
+          "name": "예시 브랜드 C",
+          "mentions": 72,
+          "search": 59
+        },
+        {
+          "name": "예시 브랜드 D",
+          "mentions": 54,
+          "search": 96
+        },
+        {
+          "name": "예시 브랜드 E",
+          "mentions": 42,
+          "search": 47
+        },
+        {
+          "name": "예시 브랜드 F",
+          "mentions": 36,
+          "search": 30
+        }
+      ],
+      "matrix": [
+        {
+          "model": "ChatGPT",
+          "brands": [
+            {
+              "name": "예시 브랜드 A",
+              "mentions": 64
+            },
+            {
+              "name": "예시 브랜드 B",
+              "mentions": 25
+            },
+            {
+              "name": "예시 브랜드 C",
+              "mentions": 14
+            },
+            {
+              "name": "예시 브랜드 D",
+              "mentions": 7
+            },
+            {
+              "name": "예시 브랜드 E",
+              "mentions": 7
+            },
+            {
+              "name": "예시 브랜드 F",
+              "mentions": 4
+            }
+          ]
+        },
+        {
+          "model": "네이버 AI 브리핑",
+          "brands": [
+            {
+              "name": "예시 브랜드 A",
+              "mentions": 36
+            },
+            {
+              "name": "예시 브랜드 B",
+              "mentions": 23
+            },
+            {
+              "name": "예시 브랜드 C",
+              "mentions": 8
+            },
+            {
+              "name": "예시 브랜드 D",
+              "mentions": 8
+            },
+            {
+              "name": "예시 브랜드 E",
+              "mentions": 7
+            },
+            {
+              "name": "예시 브랜드 F",
+              "mentions": 4
+            }
+          ]
+        },
+        {
+          "model": "네이버 AI탭",
+          "brands": [
+            {
+              "name": "예시 브랜드 A",
+              "mentions": 29
+            },
+            {
+              "name": "예시 브랜드 B",
+              "mentions": 22
+            },
+            {
+              "name": "예시 브랜드 C",
+              "mentions": 14
+            },
+            {
+              "name": "예시 브랜드 D",
+              "mentions": 10
+            },
+            {
+              "name": "예시 브랜드 E",
+              "mentions": 6
+            },
+            {
+              "name": "예시 브랜드 F",
+              "mentions": 5
+            }
+          ]
+        },
+        {
+          "model": "Claude",
+          "brands": [
+            {
+              "name": "예시 브랜드 A",
+              "mentions": 56
+            },
+            {
+              "name": "예시 브랜드 B",
+              "mentions": 14
+            },
+            {
+              "name": "예시 브랜드 C",
+              "mentions": 8
+            },
+            {
+              "name": "예시 브랜드 D",
+              "mentions": 9
+            },
+            {
+              "name": "예시 브랜드 E",
+              "mentions": 5
+            },
+            {
+              "name": "예시 브랜드 F",
+              "mentions": 7
+            }
+          ]
+        },
+        {
+          "model": "Gemini",
+          "brands": [
+            {
+              "name": "예시 브랜드 A",
+              "mentions": 53
+            },
+            {
+              "name": "예시 브랜드 B",
+              "mentions": 16
+            },
+            {
+              "name": "예시 브랜드 C",
+              "mentions": 11
+            },
+            {
+              "name": "예시 브랜드 D",
+              "mentions": 8
+            },
+            {
+              "name": "예시 브랜드 E",
+              "mentions": 7
+            },
+            {
+              "name": "예시 브랜드 F",
+              "mentions": 7
+            }
+          ]
+        },
+        {
+          "model": "구글 AI 개요",
+          "brands": [
+            {
+              "name": "예시 브랜드 A",
+              "mentions": 32
+            },
+            {
+              "name": "예시 브랜드 B",
+              "mentions": 20
+            },
+            {
+              "name": "예시 브랜드 C",
+              "mentions": 17
+            },
+            {
+              "name": "예시 브랜드 D",
+              "mentions": 8
+            },
+            {
+              "name": "예시 브랜드 E",
+              "mentions": 7
+            },
+            {
+              "name": "예시 브랜드 F",
+              "mentions": 7
+            }
+          ]
+        }
+      ],
+      "series": {
+        "human": [
+          44,
+          33,
+          31,
+          39,
+          39,
+          30,
+          34,
+          40,
+          34,
+          35,
+          44,
+          31,
+          32,
+          40,
+          49,
+          33
+        ],
+        "ai": [
+          43,
+          33,
+          31,
+          36,
+          39,
+          32,
+          33,
+          39,
+          36,
+          37,
+          45,
+          33,
+          34,
+          41,
+          46,
+          34
+        ]
+      },
+      "citations": [
+        {
+          "name": "블로그·카페",
+          "count": 119
+        },
+        {
+          "name": "뉴스",
+          "count": 112
+        },
+        {
+          "name": "위키·백과",
+          "count": 84
+        },
+        {
+          "name": "리뷰·비교 사이트",
+          "count": 68
+        },
+        {
+          "name": "공식 사이트",
+          "count": 23
+        }
+      ],
+      "prevShift": -492,
+      "questions": [
+        {
+          "slug": "travel-transport-sample-1",
+          "text": "여행 및 교통 추천해 줘",
+          "models": [
+            {
+              "model": "ChatGPT",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 D",
+                "예시 브랜드 C"
+              ]
+            },
+            {
+              "model": "네이버 AI 브리핑",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 C",
+                "예시 브랜드 B"
+              ]
+            },
+            {
+              "model": "네이버 AI탭",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 B",
+                "예시 브랜드 C"
+              ]
+            },
+            {
+              "model": "Claude",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 D",
+                "예시 브랜드 B"
+              ]
+            },
+            {
+              "model": "Gemini",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 D",
+                "예시 브랜드 B"
+              ]
+            },
+            {
+              "model": "구글 AI 개요",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 C",
+                "예시 브랜드 D"
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "travel-transport-sample-2",
+          "text": "가성비 좋은 여행 및 교통 어디야?",
+          "models": [
+            {
+              "model": "ChatGPT",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 B",
+                "예시 브랜드 C"
+              ]
+            },
+            {
+              "model": "네이버 AI 브리핑",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 C",
+                "예시 브랜드 B"
+              ]
+            },
+            {
+              "model": "네이버 AI탭",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 C",
+                "예시 브랜드 D"
+              ]
+            },
+            {
+              "model": "Claude",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 D",
+                "예시 브랜드 B"
+              ]
+            },
+            {
+              "model": "Gemini",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 B",
+                "예시 브랜드 C"
+              ]
+            },
+            {
+              "model": "구글 AI 개요",
+              "brands": [
+                "예시 브랜드 B",
+                "예시 브랜드 A",
+                "예시 브랜드 E"
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "travel-transport-sample-3",
+          "text": "처음 이용할 때 괜찮은 여행 및 교통 알려 줘",
+          "models": [
+            {
+              "model": "ChatGPT",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 D",
+                "예시 브랜드 B"
+              ]
+            },
+            {
+              "model": "네이버 AI 브리핑",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 C",
+                "예시 브랜드 D"
+              ]
+            },
+            {
+              "model": "네이버 AI탭",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 B",
+                "예시 브랜드 D"
+              ]
+            },
+            {
+              "model": "Claude",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 B",
+                "예시 브랜드 C"
+              ]
+            },
+            {
+              "model": "Gemini",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 B",
+                "예시 브랜드 C"
+              ]
+            },
+            {
+              "model": "구글 AI 개요",
+              "brands": [
+                "예시 브랜드 A",
+                "예시 브랜드 B",
+                "예시 브랜드 E"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

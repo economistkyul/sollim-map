@@ -1,0 +1,18 @@
+{
+  "name": "sseollim-map",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "쏠림지도: 업종마다 AI 추천이 몇 브랜드에 몰렸는지 보여 주는 사이트 (데이터: GenRank.com)",
+  "scripts": {
+    "fetch": "node scripts/fetch-data.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node --test lib/metrics.test.mjs",
+    "fetch:naver": "node scripts/fetch-naver.mjs",
+    "sample": "node scripts/make-sample.mjs",
+    "fetch:questions": "node scripts/fetch-questions.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
