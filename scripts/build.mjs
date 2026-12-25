@@ -96,7 +96,7 @@ ${process.env.PREVIEW ? '<meta name="claude:search" content="쏠림지도 미리
 ${raw.sample ? '<p class="sample" role="note">지금 보이는 브랜드와 숫자는 예시예요. 실제 GenRank 데이터가 아니에요.</p>' : ''}
 ${stale ? `<p class="sample" role="status">이번 주 자료를 아직 받지 못해 ${esc(week)} 측정 자료를 보여 드려요.</p>` : ''}
 ${body}
-<footer class="foot"><a href="${up}method.html">계산 방법과 한계</a> · Source: <a href="${source}" rel="noopener">GenRank.com</a> · 사람 검색: 네이버 데이터랩 · ${esc(week)} 측정<br>쏠림 지수·증폭 지수 같은 숫자는 쏠림지도가 GenRank 데이터로 따로 계산한 값이며, GenRank의 공식 결과가 아니에요. 쏠림지도는 GenRank와 제휴하거나 보증받은 서비스가 아니에요.<br>AI가 답변에서 자주 언급한 순서이며, 품질이나 판매 순위가 아니에요.</footer>
+<footer class="foot"><a href="${up}method.html">계산 방법과 한계</a> · 출처: <a href="${source}" rel="noopener">GenRank.com</a> · 사람 검색: 네이버 데이터랩 · ${esc(week)} 측정<br>쏠림 지수·증폭 지수 같은 숫자는 쏠림지도가 GenRank 데이터로 따로 계산한 값이며, GenRank의 공식 결과가 아니에요. 쏠림지도는 GenRank와 제휴하거나 보증받은 서비스가 아니에요.<br>AI가 답변에서 자주 언급한 순서이며, 품질이나 판매 순위가 아니에요.</footer>
 </div>
 <script src="${up}app.js" defer></script>
 </body>
@@ -333,9 +333,9 @@ const apiCat = (c) => ({
   agreement: c.agreement ? { top: c.agreement.top, agree: c.agreement.agree, models: c.agreement.models, distinctTops: c.agreement.distinctTops } : null,
   leadLag: { verdict: c.lead.verdict, lagWeeks: c.lead.lag ?? null, r: c.lead.r ?? null },
   previousHhi: c.prevHhi ?? null, citations: citeShares(c).map((x) => ({ name: x.name, share: x.share })),
-  source: sourceUrl(c), attribution: 'Source: GenRank.com', page: `${SITE}/c/${encodeURIComponent(c.key)}`,
+  source: sourceUrl(c), attribution: '출처: GenRank.com', page: `${SITE}/c/${encodeURIComponent(c.key)}`,
 });
-writeFileSync(new URL('api/summary.json', dist), JSON.stringify({ week: raw.week, weekLabel: week, sample: !!raw.sample, attribution: 'Source: GenRank.com', note: '쏠림지도가 계산한 지표만 담았어요. 브랜드별 순위·언급 자료는 각 source 링크의 GenRank.com 원본을 보세요.', categories: cats.map(apiCat) }, null, 1));
+writeFileSync(new URL('api/summary.json', dist), JSON.stringify({ week: raw.week, weekLabel: week, sample: !!raw.sample, attribution: '출처: GenRank.com', note: '쏠림지도가 계산한 지표만 담았어요. 브랜드별 순위·언급 자료는 각 source 링크의 GenRank.com 원본을 보세요.', categories: cats.map(apiCat) }, null, 1));
 for (const c of cats) writeFileSync(new URL(`api/c/${encodeURIComponent(c.key)}.json`, dist), JSON.stringify(apiCat(c), null, 1));
 
 writeFileSync(new URL('method.html', dist), page({
