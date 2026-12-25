@@ -4,7 +4,7 @@ import { summarize, relativeLevels } from '../lib/metrics.mjs';
 import { amplification, quadrant, leadLag } from '../lib/human.mjs';
 
 const root = new URL('../', import.meta.url);
-const SITE = (process.env.SITE_URL || 'https://sseollim.vercel.app').replace(/\/$/, '');
+const SITE = (process.env.SITE_URL || 'https://sollim-map.vercel.app').replace(/\/$/, '');
 const SOURCE = 'https://www.genrank.com/ko-kr';
 
 const live = new URL('data/latest.json', root);
