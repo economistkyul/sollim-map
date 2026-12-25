@@ -13,7 +13,8 @@ ChatGPT, 네이버 AI 브리핑, 네이버 AI탭, Claude, Gemini, 구글 AI 개�
 
 | 지표 | 뜻 | 데이터 |
 |---|---|---|
-| 쏠림 지수 | 분야 안 브랜드별 AI 언급 점유율 제곱의 합(허핀달 지수, 0~10,000) | GenRank |
+| 상위 3곳 비중·쏠림 등급 | 분야 안 AI 언급 중 상위 3개 브랜드의 비중. 분야끼리 비교해 위 20%는 '쏠림 큼', 다음 40%는 '쏠림 중간' | GenRank |
+| 쏠림 지수(참고) | 브랜드별 AI 언급 점유율 제곱의 합(허핀달 지수). AI는 한 답변에 여러 곳을 언급해 절대 기준엔 거의 닿지 않아, 증폭 지수 계산에만 써요 | GenRank |
 | AI 증폭 지수 | 같은 상위 5개 브랜드의 AI 언급 쏠림 ÷ 사람 검색 쏠림. 1보다 크면 AI가 더 몰아서 권함 | GenRank + 네이버 |
 | AI끼리 1위 갈림 | AI 6곳의 1위가 몇 곳으로 갈렸는지 | GenRank |
 | 괴리 사분면 | 사람은 찾는데 AI가 덜 권하는 브랜드('AI가 놓친 유행')와 그 반대('AI가 띄운 쪽') | GenRank + 네이버 |
@@ -65,6 +66,10 @@ SITE_URL=https://배포-주소 npm run build
 
 `.github/workflows/refresh.yml`이 월·화·수요일 09:30(한국 시간)에 분야 자료를, 목요일에 질문별 답변을 받아 `data/latest.json`을 갱신해요. GenRank 하루 호출 한도 안에서 사흘에 나눠 받고, 받지 못하면 지난 자료로 빌드되며 화면에 알림이 떠요.
 저장소 Settings → Secrets에 `GENRANK_API_KEY`, `NAVER_CLIENT_ID`, `NAVER_CLIENT_SECRET`을 넣어야 해요.
+
+## 다루는 분야
+
+가게와 브랜드를 알리는 분을 위한 앱이라 GenRank 분야 중 서비스·장소·제품·소프트웨어(`services-`, `places-`, `products-`, `software-`)만 받아요. 인물·작품·단체·이벤트 분야는 받지 않아요.
 
 ## 데이터 사용
 

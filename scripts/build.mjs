@@ -1,6 +1,6 @@
 // data/latest.json(없으면 fixtures/sample.json)으로 dist/에 정적 사이트를 만든다.
 import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync, copyFileSync } from 'node:fs';
-import { summarize } from '../lib/metrics.mjs';
+import { summarize, relativeLevels } from '../lib/metrics.mjs';
 import { amplification, quadrant, leadLag } from '../lib/human.mjs';
 
 const root = new URL('../', import.meta.url);
@@ -20,7 +20,10 @@ const slugify = (name) => encodeURIComponent(name.trim().replace(/\s+/g, '-').to
 // 브랜드 주소: GenRank slug가 있으면 그것, 없으면 이름으로 만든 짧은 고정 코드(영문·숫자)
 const hashName = (t) => { let h = 2166136261; for (const ch of t) { h ^= ch.codePointAt(0); h = Math.imul(h, 16777619) >>> 0; } return 'n' + h.toString(36); };
 const brandPath = (b) => (b.slug && /^[a-z0-9-]+$/i.test(b.slug) ? b.slug.toLowerCase() : hashName(b.name.trim()));
-const cats = raw.categories.map(summarize).map((c) => ({
+// 업종 분야만(서비스·장소·제품·소프트웨어). 인물·종교·정치·작품 분야는 이 앱의 목적(가게·브랜드 알리기)과 맞지 않아 뺀다.
+const SCOPE = ['services', 'places', 'products', 'software'];
+const inScope = (c) => raw.sample || SCOPE.includes(String(c.key).split('-')[0]);
+const cats = raw.categories.filter(inScope).map(summarize).map((c) => ({
   ...c,
   prevHhi: raw.previous?.hhi?.[c.key] ?? c.prevHhi ?? null,
   amp: amplification([...c.brands].sort((a, b) => b.mentions - a.mentions)),
@@ -28,16 +31,21 @@ const cats = raw.categories.map(summarize).map((c) => ({
   lead: c.series ? leadLag(c.series.ai, c.series.human) : { verdict: 'hold', label: '판단 보류', reason: '사람 쪽 자료가 아직 없어요' },
 }));
 
+const cut = relativeLevels(cats);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 const fmt = (n) => (n == null ? '-' : n.toLocaleString('ko-KR'));
 const week = raw.weekLabel || raw.week || '';
 
 for (const c of cats) if (c.prevShift == null && c.scoreHhiNow != null && c.scoreHhiPrev != null) c.prevShift = c.scoreHhiNow - c.scoreHhiPrev;
 for (const c of cats) if (c.prevHhi == null && c.prevShift != null && c.hhi != null) c.prevHhi = Math.max(0, c.hhi - c.prevShift);
+// GenRank의 'other' 유형은 대개 업체·기관의 자체 사이트라 이름을 풀어 쓴다
+const CITE_LABEL = { 기타: '업체·전문 사이트 등' };
 const citeShares = (c) => {
   const t = (c.citations || []).reduce((s, x) => s + x.count, 0);
-  return t ? c.citations.slice(0, 5).map((x) => ({ ...x, share: Math.round((x.count / t) * 1000) / 10 })) : [];
+  return t ? c.citations.slice(0, 5).map((x) => ({ ...x, name: CITE_LABEL[x.name] || x.name, share: Math.round((x.count / t) * 1000) / 10 })) : [];
 };
+// AI 이름은 한국어로 보여 준다(모델 버전은 GenRank 원본 링크에서 확인)
+const MODEL_KO = (n) => (/naver ai briefing/i.test(n) ? '네이버 AI 브리핑' : /naver ai tab/i.test(n) ? '네이버 AI탭' : /ai overviews/i.test(n) ? '구글 AI 개요' : /^gpt|chatgpt/i.test(n) ? 'ChatGPT' : /claude/i.test(n) ? 'Claude' : /gemini/i.test(n) ? 'Gemini' : n);
 
 // 브랜드별 등장 분야 모음(브랜드 페이지·브랜드 찾기용)
 const brandMap = new Map();
@@ -97,11 +105,14 @@ ${body}
 
 const bar = (top) => `<div class="bar" aria-hidden="true">${top.map((b, i) => `<span class="s${Math.min(i, 3)}" style="width:${b.share}%"></span>`).join('')}</div>`;
 const pill = (lv) => `<span class="pill ${lv.key}">${esc(lv.label)}</span>`;
+// 지난주 변화: GenRank 주별 점수로 계산한 쏠림의 변화폭(언급 수 기준 쏠림과 단위가 달라 숫자는 변화폭만 보여 준다)
+const MOVE = 30;
+const shift = (c) => (c.prevShift != null ? c.prevShift : c.prevHhi != null && c.hhi != null ? c.hhi - c.prevHhi : null);
 const trend = (c) => {
-  if (c.prevHhi == null || c.hhi == null) return '';
-  const d = c.hhi - c.prevHhi;
-  if (Math.abs(d) < 100) return '<span class="trend">지난주와 거의 같아요</span>';
-  return `<span class="trend">${d > 0 ? '지난주보다 더 쏠렸어요' : '지난주보다 고르게 나뉘었어요'} (${d > 0 ? '+' : ''}${fmt(d)})</span>`;
+  const d = shift(c);
+  if (d == null) return '';
+  if (Math.abs(d) < MOVE) return '<span class="trend">지난주와 거의 같아요</span>';
+  return `<span class="trend">${d > 0 ? '지난주보다 더 쏠렸어요' : '지난주보다 고르게 나뉘었어요'}</span>`;
 };
 
 function card(c, depth = 0) {
@@ -144,8 +155,8 @@ const leadText = (l) => {
 const leadPill = (l) => `<span class="pill lead-${l.verdict}">${esc(l.label)}</span>`;
 
 // ---------- 첫 화면 ----------
-const byHhi = [...cats].filter((c) => c.hhi != null).sort((a, b) => b.hhi - a.hhi);
-const split = [...cats].filter((c) => c.agreement).sort((a, b) => b.agreement.distinctTops - a.agreement.distinctTops || a.hhi - b.hhi);
+const byHhi = [...cats].filter((c) => c.top3 != null).sort((a, b) => b.top3 - a.top3);
+const split = [...cats].filter((c) => c.agreement).sort((a, b) => b.agreement.distinctTops - a.agreement.distinctTops || a.top3 - b.top3);
 
 const ampList = [...cats].filter((c) => c.amp).sort((a, b) => b.amp.ratio - a.amp.ratio);
 const findings = (() => {
@@ -157,12 +168,16 @@ const findings = (() => {
   }
   const n = cats.filter((c) => c.amp).length, up = cats.filter((c) => c.amp && c.amp.ratio >= 1.2).length;
   if (n) out.push(`사람 검색 자료가 있는 분야 ${n}개 중 <strong>${up}개</strong>에서 AI가 사람보다 더 몰아서 추천했어요.`);
+  const t = byHhi[0];
+  if (t) out.push(`<strong>${esc(t.name)}</strong>에서는 상위 3곳(${t.top.slice(0, 3).map((b) => esc(b.name)).join(', ')})이 AI 답변 속 언급의 <strong>${t.top3}%</strong>를 차지했어요. 분야 ${cats.length}개 중 가장 많이 몰렸어요.`);
+  const lo = byHhi[byHhi.length - 1];
+  if (lo && lo !== t) out.push(`가장 고르게 나뉜 곳은 <strong>${esc(lo.name)}</strong>예요. 상위 3곳 비중이 ${lo.top3}%라, 새 브랜드도 AI 답변에 오를 틈이 넓어요.`);
   const sp = split[0];
   if (sp && sp.agreement.distinctTops >= 3) out.push(`<strong>${esc(sp.name)}</strong>에서는 AI 6곳의 1위가 ${sp.agreement.distinctTops}곳으로 갈렸어요. 어떤 AI를 쓰느냐에 따라 먼저 권하는 곳이 달라요.`);
   return out.slice(0, 4);
 })();
 const hero = ampList[0] && ampList[0].quad[0];
-const moved = cats.filter((c) => c.prevHhi != null && c.hhi != null && Math.abs(c.hhi - c.prevHhi) >= 300).sort((a, b) => Math.abs(b.hhi - b.prevHhi) - Math.abs(a.hhi - a.prevHhi)).slice(0, 3);
+const moved = cats.filter((c) => shift(c) != null && Math.abs(shift(c)) >= MOVE * 2).sort((a, b) => Math.abs(shift(b)) - Math.abs(shift(a))).slice(0, 3);
 const leadWeeks = Math.max(0, ...cats.map((c) => (c.series ? Math.min(c.series.ai.length, c.series.human.length) : 0)));
 const home = page({
   title: `쏠림지도: AI는 사람보다 더 몰아서 추천할까 (${week})`,
@@ -173,7 +188,8 @@ const home = page({
 <p>가게나 브랜드를 알리는 분이 이번 주 우리 업종을 확인하는 곳이에요. ChatGPT, Claude, Gemini, 네이버 등 AI 6곳이 누구를 권하는지, 그리고 사람들이 찾는 것보다 얼마나 몰아서 권하는지 보여 드려요.</p>
 ${hero ? `<figure class="vs" aria-label="${esc(`${ampList[0].name} 1위 ${hero.name}: 사람 검색 비중 ${hero.x}%, AI 언급 비중 ${hero.y}%`)}"><figcaption>${esc(ampList[0].name)} 1위 ${esc(hero.name)}의 비중</figcaption>
 <div class="vsrow"><span>사람 검색</span><div class="vsbar"><i style="width:${hero.x}%"></i></div><b>${hero.x}%</b></div>
-<div class="vsrow ai"><span>AI 언급</span><div class="vsbar"><i style="width:${hero.y}%"></i></div><b>${hero.y}%</b></div></figure>` : ''}
+<div class="vsrow ai"><span>AI 언급</span><div class="vsbar"><i style="width:${hero.y}%"></i></div><b>${hero.y}%</b></div></figure>` : byHhi[0] ? `<figure class="vs" aria-label="${esc(`${byHhi[0].name} 상위 3곳 비중 ${byHhi[0].top3}%`)}"><figcaption>${esc(byHhi[0].name)}: AI 답변 속 언급 비중</figcaption>
+${byHhi[0].top.slice(0, 3).map((b) => `<div class="vsrow ai"><span>${esc(b.name)}</span><div class="vsbar"><i style="width:${Math.min(100, b.share * 2)}%"></i></div><b>${b.share}%</b></div>`).join('')}</figure>` : ''}
 </section>
 ${findings.length ? `<section class="finds"><h2>이번 주 발견 <small class="tag">${esc(week)}</small></h2><ol>${findings.map((f) => `<li>${f}</li>`).join('')}</ol></section>` : ''}
 <form class="search" role="search" onsubmit="return false">
@@ -188,13 +204,13 @@ ${findings.length ? `<section class="finds"><h2>이번 주 발견 <small class="
 <ul id="bres" class="bres" aria-live="polite">${brands.map((b) => `<li hidden><a href="./b/${b.path}.html" data-name="${esc(b.name)}">${esc(b.name)}<small>${b.seen.length}개 분야에서 언급</small></a></li>`).join('')}</ul>
 <p id="bempty" class="empty" hidden>이번 주 상위 5위 안에 든 브랜드 중에는 없어요.</p>
 </form>
-<section><h2>AI가 사람보다 더 몰아서 추천한 분야</h2><div class="list">${ampList.slice(0, 3).map((c) => `<a class="item" href="./c/${encodeURIComponent(c.key)}.html"><span><strong>${esc(c.name)}</strong><small>AI 증폭 지수 ${c.amp.ratio} · ${esc(c.amp.label)}</small></span><span class="pill ${c.amp.ratio >= 1.2 ? 'high' : c.amp.ratio <= 0.83 ? 'low' : 'mid'}">${c.amp.ratio}배</span></a>`).join('')}</div>
-<p class="lead">AI 증폭 지수는 같은 상위 5개 브랜드에서 AI 언급의 쏠림을 사람 검색의 쏠림으로 나눈 값이에요. 1보다 크면 AI가 사람의 관심보다 더 몇 곳에 몰아서 권해요.</p></section>
+${ampList.length ? `<section><h2>AI가 사람보다 더 몰아서 추천한 분야</h2><div class="list">${ampList.slice(0, 3).map((c) => `<a class="item" href="./c/${encodeURIComponent(c.key)}.html"><span><strong>${esc(c.name)}</strong><small>AI 증폭 지수 ${c.amp.ratio} · ${esc(c.amp.label)}</small></span><span class="pill ${c.amp.ratio >= 1.2 ? 'high' : c.amp.ratio <= 0.83 ? 'low' : 'mid'}">${c.amp.ratio}배</span></a>`).join('')}</div>
+<p class="lead">AI 증폭 지수는 같은 상위 5개 브랜드에서 AI 언급의 쏠림을 사람 검색의 쏠림으로 나눈 값이에요. 1보다 크면 AI가 사람의 관심보다 더 몇 곳에 몰아서 권해요.</p></section>` : ''}
 <section><h2>AI끼리 1위가 갈린 분야</h2><div class="list">${split.slice(0, 3).map((c) => `<a class="item" href="./c/${encodeURIComponent(c.key)}.html"><span><strong>${esc(c.name)}</strong><small>AI ${c.agreement.models}곳의 1위가 ${c.agreement.distinctTops}곳으로 갈렸어요</small></span><span class="pill split">경쟁 중</span></a>`).join('')}</div>
 <p class="lead">어떤 AI를 쓰느냐에 따라 먼저 권하는 곳이 달라지는 분야예요.</p></section>
 <section><h2>이번 주 쏠림이 큰 분야</h2><div class="cards">${byHhi.slice(0, 3).map((c) => card(c)).join('')}</div></section>
-${moved.length ? `<section><h2>지난주보다 크게 바뀐 분야</h2><div class="list">${moved.map((c) => { const d = c.hhi - c.prevHhi; return `<a class="item" href="./c/${encodeURIComponent(c.key)}.html"><span><strong>${esc(c.name)}</strong><small>쏠림 지수 ${fmt(c.prevHhi)} → ${fmt(c.hhi)}</small></span><span class="pill ${d > 0 ? 'high' : 'low'}">${d > 0 ? '더 쏠림' : '더 고르게'} ${d > 0 ? '+' : ''}${fmt(d)}</span></a>`; }).join('')}</div></section>` : ''}
-<section class="explain"><h2>관심과 추천의 쏠림은 이렇게 재요</h2><p>경제학에서 시장 집중도를 재는 허핀달 지수(HHI)를 AI 답변 속 언급 비중과 사람 검색 비중에 각각 적용했어요. 0~10,000이고, 2,500 이상이면 몇 곳에 크게 몰린 거예요. 실제 매출이나 구매 비중이 아니에요.</p></section>
+${moved.length ? `<section><h2>지난주보다 크게 바뀐 분야</h2><div class="list">${moved.map((c) => { const d = shift(c); return `<a class="item" href="./c/${encodeURIComponent(c.key)}.html"><span><strong>${esc(c.name)}</strong><small>상위 3곳 비중 ${c.top3}%</small></span><span class="pill ${d > 0 ? 'high' : 'low'}">${d > 0 ? '더 쏠림' : '더 고르게'}</span></a>`; }).join('')}</div></section>` : ''}
+<section class="explain"><h2>관심과 추천의 쏠림은 이렇게 재요</h2><p>AI 답변에 나온 브랜드 가운데 상위 3곳이 차지하는 비중을 재고, 분야끼리 비교해 위 20%를 '쏠림 큼'으로 표시해요(이번 주 기준 ${cut.high ?? '-'}% 이상). AI 증폭 지수에는 경제학의 시장 집중도 지표인 허핀달 지수(HHI)를 써요. 실제 매출이나 구매 비중이 아니에요.</p></section>
 <section><h2>사람의 관심이 먼저일까, AI 추천이 먼저일까 <small class="tag">예비 결과</small></h2><div class="tally">${['human', 'ai', 'together', 'hold'].map((v) => `<div><span class="num-s">${cats.filter((c) => c.lead.verdict === v).length}</span><small>${{ human: '사람이 먼저', ai: 'AI가 먼저', together: '같이 움직임', hold: '판단 보류' }[v]}</small></div>`).join('')}</div>
 <p class="lead">분야마다 1위 브랜드의 사람 검색 비중과 AI 언급 비중이 몇 주 차이로 움직이는지 봤어요. 지금까지 쌓인 자료는 최대 ${leadWeeks}주라 결과가 바뀔 수 있고, 먼저 움직였다는 것이지 한쪽이 다른 쪽을 이끌었다는 뜻은 아니에요. <a href="./method.html">어떻게 판정하나요</a></p></section>
 <section><h2>모든 분야 (${cats.length}개)</h2><div class="cards" id="all">${byHhi.map((c) => card(c)).join('')}</div></section>`,
@@ -203,7 +219,7 @@ writeFileSync(new URL('index.html', dist), home);
 
 // ---------- 분야별 페이지 ----------
 const advice = {
-  high: 'AI가 거의 한두 곳만 추천하는 분야예요. 새 브랜드가 AI 답변에 오르기 가장 어려운 곳이라, AI가 참고하는 출처(리뷰·블로그·기사)에 먼저 실리는 쪽을 살펴볼 만해요.',
+  high: '다른 분야보다 AI 추천이 상위 몇 곳에 많이 몰린 분야예요. 새 브랜드가 AI 답변에 오르기 가장 어려운 곳이라, AI가 참고하는 출처(리뷰·블로그·기사)에 먼저 실리는 쪽을 살펴볼 만해요.',
   mid: '앞선 몇 곳이 있지만 자리가 굳지는 않았어요. 2위 아래 순위가 주마다 바뀌는지 지켜볼 만해요.',
   low: 'AI 추천이 여러 곳에 고르게 나뉜 분야예요. 새 브랜드도 AI 답변에 오를 틈이 상대적으로 넓어요.',
   none: '이번 주에는 자료가 모자라 지수를 내지 못했어요.',
@@ -217,7 +233,9 @@ function todos(c) {
   if (missed.length) out.push(['AI가 놓친 유행:', `${missed.map((m) => m.name).join(', ')}는 사람들이 찾는 만큼 AI가 권하지 않아요. 이런 브랜드는 AI가 참고할 소개 글과 리뷰를 늘릴 여지가 커요.`]);
   if (lifted.length) out.push(['AI가 띄운 브랜드:', `${lifted.map((m) => m.name).join(', ')}는 사람들이 찾는 것보다 AI가 더 자주 권해요. AI 답변에 오르는 방식을 살펴볼 만한 사례예요.`]);
   const cs = citeShares(c);
-  if (cs.length) out.push(['AI가 참고하는 곳 확인:', `이 분야 답변에서 AI가 가장 많이 인용한 출처는 ${cs[0].name}(${cs[0].share}%)예요. 우리 가게나 브랜드 정보가 이런 곳에 정확히 올라 있는지 확인해 보세요.`]);
+  const dm = (c.domains || [])[0];
+  if (dm) out.push(['AI가 참고하는 곳 확인:', `이 분야 답변에서 AI가 가장 많이 인용한 곳은 ${dm.name}이에요. 우리 가게나 브랜드 정보가 이런 곳에 정확히 올라 있는지 확인해 보세요.`]);
+  else if (cs.length) out.push(['AI가 참고하는 곳 확인:', `이 분야 답변에서 AI가 가장 많이 인용한 출처는 ${cs[0].name}(${cs[0].share}%)예요. 우리 가게나 브랜드 정보가 이런 곳에 정확히 올라 있는지 확인해 보세요.`]);
   if (c.agreement && c.agreement.distinctTops >= 3) out.push(['AI마다 결과가 달라요:', `1위가 ${c.agreement.distinctTops}곳으로 갈렸으니, 손님이 많이 쓰는 AI의 결과를 따로 확인해 보세요.`]);
   if (c.level.key === 'low') out.push(['오를 틈이 넓어요:', 'AI 추천이 여러 곳에 고르게 나뉜 분야라, 새 브랜드도 AI 답변에 오를 여지가 상대적으로 커요.']);
   if (!out.length) out.push(['지켜보기:', '이번 주에는 눈에 띄는 변화가 없어요. 다음 주 측정 결과와 비교해 보세요.']);
@@ -229,11 +247,11 @@ for (const c of cats) {
   const similar = cats.filter((o) => o.key !== c.key && o.level.key === c.level.key).slice(0, 4);
   const perModel = (c.matrix || []).map((m) => {
     const t = [...m.brands].sort((a, b) => b.mentions - a.mentions)[0];
-    return `<tr><th scope="row">${esc(m.model)}</th><td>${esc(t?.name || '-')}</td><td>${fmt(t?.mentions)}건</td></tr>`;
+    return `<tr><th scope="row">${esc(MODEL_KO(m.model))}</th><td>${esc(t?.name || '-')}</td><td>${fmt(t?.mentions)}건</td></tr>`;
   }).join('');
   const html = page({
-    title: `${c.name}: AI 추천 쏠림 지수 ${fmt(c.hhi)} (${week}) | 쏠림지도`,
-    desc: `${c.name} 분야에서 AI 6곳의 추천이 얼마나 몰렸는지: 쏠림 지수 ${fmt(c.hhi)}(${c.level.label})${c.amp ? `, AI 증폭 지수 ${c.amp.ratio}` : ''}. 1위 ${c.top[0]?.name} 언급 비중 ${c.top[0]?.share}%.`,
+    title: `${c.name}: AI 추천 상위 3곳 비중 ${c.top3}% (${week}) | 쏠림지도`,
+    desc: `${c.name} 분야에서 AI 6곳의 추천이 얼마나 몰렸는지: 상위 3곳 비중 ${c.top3}%(${c.level.label})${c.amp ? `, AI 증폭 지수 ${c.amp.ratio}` : ''}. 1위 ${c.top[0]?.name} 언급 비중 ${c.top[0]?.share}%.`,
     path: `/c/${encodeURIComponent(c.key)}`, source: sourceUrl(c),
     depth: 1,
     body: `<nav class="crumb"><a href="../index.html">전체 분야</a></nav>
@@ -241,7 +259,7 @@ for (const c of cats) {
 <section class="hero">
 <h1>${esc(c.name)}</h1>
 <div class="scores">
-<div><small>쏠림 지수</small><span class="num">${fmt(c.hhi)}</span>${pill(c.level)}</div>
+<div><small>상위 3곳 비중</small><span class="num">${c.top3}%</span>${pill(c.level)}</div>
 ${c.amp ? `<div><small>AI 증폭 지수</small><span class="num">${c.amp.ratio}</span><span class="pill ${c.amp.ratio >= 1.2 ? 'high' : c.amp.ratio <= 0.83 ? 'low' : 'mid'}">${esc(c.amp.label)}</span></div>` : ''}
 </div>
 ${trend(c)}
@@ -258,7 +276,7 @@ ${citeShares(c).length ? `<section><h2>AI가 이 분야에서 참고한 출처</
 <section><h2>누가 먼저 움직였나 <small class="tag">예비 결과</small></h2><div class="row">${leadPill(c.lead)}${c.lead.r != null ? `<small class="trend">상관 ${c.lead.r}</small>` : ''}</div><p class="lead">${esc(leadText(c.lead))} 먼저 움직였다는 것이지 원인이라는 뜻은 아니에요. 같은 방송이나 할인 행사에 둘 다 반응했을 수도 있어요.</p></section>
 ${(c.questions || []).length ? `<section><h2>AI에게 이렇게 물었어요</h2><div class="list">${c.questions.map((q) => `<a class="item" href="../q/${qPath(q)}.html"><span><strong>${esc(q.text)}</strong><small>AI ${q.models.length}곳의 답 보기</small></span></a>`).join('')}</div></section>` : ''}
 <section class="actions"><a class="btn" href="${sourceUrl(c)}" rel="noopener">GenRank.com에서 원본 보기</a><button type="button" class="btn ghost" data-share>이 분야 링크 복사</button></section>
-${similar.length ? `<section><h2>같은 쏠림 등급의 다른 분야</h2><div class="list">${similar.map((o) => `<a class="item" href="./${encodeURIComponent(o.key)}.html"><span><strong>${esc(o.name)}</strong><small>쏠림 지수 ${fmt(o.hhi)}</small></span>${pill(o.level)}</a>`).join('')}</div></section>` : ''}`,
+${similar.length ? `<section><h2>같은 쏠림 등급의 다른 분야</h2><div class="list">${similar.map((o) => `<a class="item" href="./${encodeURIComponent(o.key)}.html"><span><strong>${esc(o.name)}</strong><small>상위 3곳 비중 ${o.top3}%</small></span>${pill(o.level)}</a>`).join('')}</div></section>` : ''}`,
   });
   writeFileSync(new URL(`c/${encodeURIComponent(c.key)}.html`, dist), html);
 }
@@ -294,7 +312,7 @@ for (const c of cats) for (const q of c.questions || []) {
   const firsts = q.models.map((m) => m.brands[0]).filter(Boolean);
   const tally = {}; firsts.forEach((n) => (tally[n] = (tally[n] || 0) + 1));
   const [lead, leadN] = Object.entries(tally).sort((a, b) => b[1] - a[1])[0] || ['-', 0];
-  const rows = q.models.map((m) => `<tr><th scope="row">${esc(m.model)}</th><td>${m.brands.map((n, i) => `${i + 1}. ${esc(n)}`).join('<br>')}</td></tr>`).join('');
+  const rows = q.models.map((m) => `<tr><th scope="row">${esc(MODEL_KO(m.model))}</th><td>${m.brands.map((n, i) => `${i + 1}. ${esc(n)}`).join('<br>')}</td></tr>`).join('');
   writeFileSync(new URL(`q/${qPath(q)}.html`, dist), page({
     source: qSource(q),
     title: `"${q.text}" AI 6곳의 답 비교 (${week}) | 쏠림지도`,
@@ -311,7 +329,7 @@ for (const c of cats) for (const q of c.questions || []) {
 // ---------- 결과 JSON (다른 서비스가 가져다 쓸 수 있게) ----------
 const apiCat = (c) => ({
   key: c.key, name: c.name, week: raw.week, sample: !!raw.sample,
-  hhi: c.hhi, level: c.level.key, amplification: c.amp?.ratio ?? null,
+  top3Share: c.top3, hhi: c.hhi, level: c.level.key, amplification: c.amp?.ratio ?? null,
   agreement: c.agreement ? { top: c.agreement.top, agree: c.agreement.agree, models: c.agreement.models, distinctTops: c.agreement.distinctTops } : null,
   leadLag: { verdict: c.lead.verdict, lagWeeks: c.lead.lag ?? null, r: c.lead.r ?? null },
   previousHhi: c.prevHhi ?? null, citations: citeShares(c).map((x) => ({ name: x.name, share: x.share })),
@@ -330,7 +348,9 @@ writeFileSync(new URL('method.html', dist), page({
 <li><strong>주별 흐름과 지난주 변화:</strong> GenRank가 매주 내는 브랜드 점수로 계산해요. 언급 수가 아니라 점수라서, 첫 화면의 쏠림 지수와 단위가 조금 달라요.</li>
 <li><strong>사람 쪽:</strong> 네이버 데이터랩 검색어 트렌드. 한 요청 안에서만 비교되는 상대값이라, 분야마다 AI 언급 상위 5개 브랜드를 한 요청에 묶어 받아요.</li></ul>
 <h2>지표</h2><ul>
-<li><strong>쏠림 지수:</strong> 분야 안 브랜드별 AI 언급 점유율(%) 제곱의 합(허핀달 지수, 0~10,000). 2,500 이상 '쏠림 높음', 1,500~2,500 '쏠림 중간', 그 아래 '고르게 나뉨'(미국 법무부 시장집중 기준을 빌림).</li>
+<li><strong>상위 3곳 비중과 쏠림 등급:</strong> 분야 안 AI 언급 가운데 상위 3개 브랜드가 차지하는 비중(%). 모든 분야를 이 비중으로 줄 세워 위 20%는 '쏠림 큼'(이번 주 ${cut.high ?? '-'}% 이상), 그다음 40%는 '쏠림 중간'(${cut.mid ?? '-'}% 이상), 나머지는 '고르게 나뉨'이에요.</li>
+<li><strong>왜 절대 기준을 쓰지 않나:</strong> AI는 한 답변에 브랜드를 여러 곳 함께 언급해서, 시장 집중도 기준(허핀달 지수 2,500 이상)에 닿는 분야가 거의 없어요. 그래서 분야끼리 비교한 상대 등급을 써요. 허핀달 지수는 아래 AI 증폭 지수에 써요.</li>
+<li><strong>다루는 분야:</strong> 가게와 브랜드를 알리는 분을 위한 앱이라 서비스·장소·제품·소프트웨어 분야만 다뤄요. 인물·작품·단체·이벤트 분야는 뺐어요.</li>
 <li><strong>AI 증폭 지수:</strong> 같은 상위 5개 브랜드의 AI 언급 쏠림 지수 ÷ 사람 검색 쏠림 지수. 1.2 이상이면 'AI가 더 쏠리게 추천', 0.83 이하면 'AI가 더 고르게 추천'.</li>
 <li><strong>괴리 사분면:</strong> 상위 5개 안에서 AI 언급 비중이 사람 검색 비중의 1.5배 이상이고 5%p 넘게 크면 'AI가 띄운 쪽', 반대면 'AI가 놓친 유행'.</li>
 <li><strong>누가 먼저 움직였나:</strong> 1위 브랜드의 주별 비중 변화끼리 앞뒤로 0~4주 밀어 가며 상관을 구하고, 가장 큰 상관이 기준(±2/√주 수)을 넘을 때만 판정해요. 12주 미만이면 '판단 보류'.</li></ul>

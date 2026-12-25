@@ -58,10 +58,10 @@ function fromMatrix(m) {
   const models = (m.surfaces || []).map((s) => s.name || s.model_id);
   const ids = (m.surfaces || []).map((s) => s.model_id);
   const rows = (m.rows || []).filter((r) => !r.pinned);
-  const brands = rows.map((r) => ({ id: r.id, slug: r.slug, name: r.name, mentions: r.total?.mentions ?? 0 })).filter((b) => b.mentions > 0);
+  const brands = rows.map((r) => ({ id: r.id, slug: r.slug, name: r.name, mentions: r.total?.mentions ?? 0, trials: r.total?.trials ?? null })).filter((b) => b.mentions > 0);
   const matrix = ids.map((mid, i) => ({
     model: models[i],
-    brands: rows.map((r) => ({ name: r.name, mentions: (r.cells || []).find((c) => c.model_id === mid)?.mentions ?? 0 })),
+    brands: rows.map((r) => { const cell = (r.cells || []).find((c) => c.model_id === mid); return { name: r.name, mentions: cell?.mentions ?? 0, trials: cell?.trials ?? null }; }),
   }));
   return { brands, matrix, window: m.window || null };
 }
@@ -92,7 +92,9 @@ async function main() {
   const all = (await get('/categories', { limit: 1000 })).categories || [];
   // 하위 분류가 있는 상위 분야는 빼고, 브랜드가 셋 이상인 가장 아래 분야만 쓴다
   const parents = new Set(all.map((c) => c.parent_key).filter(Boolean));
-  const cats = all.filter((c) => !parents.has(c.key) && (c.brands ?? 3) >= 3)
+  // 업종 분야만 받는다(서비스·장소·제품·소프트웨어). 인물·종교·정치·작품 분야는 앱 목적과 맞지 않고 호출 한도도 아낀다.
+  const SCOPE = ['services', 'places', 'products', 'software'];
+  const cats = all.filter((c) => !parents.has(c.key) && (c.brands ?? 3) >= 3 && SCOPE.includes(c.key.split('-')[0]))
     .map((c) => ({ key: c.key, name: c.name_ko || c.name_en, questionCount: c.questions ?? null }))
     .slice(0, MAX);
 
