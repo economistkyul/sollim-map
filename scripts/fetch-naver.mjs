@@ -2,10 +2,12 @@
 // 분야마다 AI 언급 상위 5개 브랜드를 한 요청에 묶어(데이터랩 값은 한 요청 안에서만 비교됨) 지난 16주를 주 단위로 받는다.
 //  - brands[].search: 마지막 4주 평균(상대값)
 //  - series.human: 1위 브랜드가 5개 합계에서 차지하는 주별 비중(%)
-// 키: NAVER_CLIENT_ID, NAVER_CLIENT_SECRET. NAVER API HUB에서 받은 키라면 NAVER_DATALAB_URL을 HUB 안내의 주소로 바꾼다.
+// 키: NAVER_CLIENT_ID, NAVER_CLIENT_SECRET (NAVER API HUB의 Client ID·Client Secret).
+// 기본은 NAVER API HUB 검색어 트렌드 주소. 예전 개발자센터 키라면 NAVER_DATALAB_URL=https://openapi.naver.com/v1/datalab/search 로 바꾼다.
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 
-const URL_ = process.env.NAVER_DATALAB_URL || 'https://openapi.naver.com/v1/datalab/search';
+const URL_ = process.env.NAVER_DATALAB_URL || 'https://naverapihub.apigw.ntruss.com/search-trend/v1/search';
+const LEGACY = URL_.includes('openapi.naver.com');
 const ID = process.env.NAVER_CLIENT_ID;
 const SECRET = process.env.NAVER_CLIENT_SECRET;
 const FILE = new URL('../data/latest.json', import.meta.url);
@@ -26,7 +28,9 @@ async function trend(names) {
   };
   const res = await fetch(URL_, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'X-Naver-Client-Id': ID, 'X-Naver-Client-Secret': SECRET },
+    headers: LEGACY
+      ? { 'Content-Type': 'application/json', 'X-Naver-Client-Id': ID, 'X-Naver-Client-Secret': SECRET }
+      : { 'Content-Type': 'application/json', 'X-NCP-APIGW-API-KEY-ID': ID, 'X-NCP-APIGW-API-KEY': SECRET },
     body: JSON.stringify(body),
   });
   if (!res.ok) throw new Error(`데이터랩 ${res.status}`);

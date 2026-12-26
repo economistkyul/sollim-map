@@ -65,7 +65,7 @@ SITE_URL=https://배포-주소 npm run build
 ## 매주 갱신
 
 `.github/workflows/refresh.yml`이 월·화·수요일 09:30(한국 시간)에 분야 자료를, 목요일에 질문별 답변을 받아 `data/latest.json`을 갱신해요. GenRank 하루 호출 한도 안에서 사흘에 나눠 받고, 받지 못하면 지난 자료로 빌드되며 화면에 알림이 떠요.
-저장소 Settings → Secrets에 `GENRANK_API_KEY`, `NAVER_CLIENT_ID`, `NAVER_CLIENT_SECRET`을 넣어야 해요.
+저장소 Settings → Secrets에 `GENRANK_API_KEY`, `NAVER_CLIENT_ID`, `NAVER_CLIENT_SECRET`을 넣어야 해요. 네이버 키는 NAVER API HUB(네이버 클라우드 플랫폼 콘솔 → Application Services → NAVER API HUB)에서 검색어 트렌드 API를 골라 받은 Client ID·Client Secret이에요.
 
 ## 다루는 분야
 
